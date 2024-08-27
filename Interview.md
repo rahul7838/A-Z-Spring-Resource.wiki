@@ -2,3 +2,53 @@
 2. @controller vs @RestController
 3. @SpringBootApplication
 4. 
+
+# Infogain
+
+1. Kotlin 
+2. If I ask u to implement api gateway in spring. How will u do. Tell me the steps.
+2.1 Why do we need API Gateway. Why dont we call api directly
+3. @controller vs @RestController
+4. How we can authenticate and authorise in spring
+5. What is Microservice architecture
+6. What is circular dependency in Mircoservice and how to resolve it.
+7. Stream can be used in kotlin
+8. Tell me functional interface: Predicate, Consumer, Supplier
+9. How will u make network call in Micro services. RestTemplate vs 3rd party library vs web-client
+
+#EPAM
+
+1. Internal working of Hashset
+2. Given a class make it immutable
+```
+public class Order {
+
+public int id;
+public List<Integer> items;
+
+public Order(int id, List<Integer> items) {
+this.id = id;
+this.items = items;
+}
+
+public int getId() {
+return this.id
+}
+
+public void setId(int id) {
+this.id = id
+}
+
+}
+```
+2. Given 2 list. 
+```
+list1 = {1,3,5,7}
+list2 = {2,4,6,8}
+using stream 
+filter even number, square it and return average of it.
+```
+3. Given list of rating of children in school. Find the min number of candy required. If the child are adjacent then higher rating child should get more.
+ratings[] = {1 2 3 4}
+
+ 
