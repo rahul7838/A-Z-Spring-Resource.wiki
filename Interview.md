@@ -16,7 +16,7 @@
 8. Tell me functional interface: Predicate, Consumer, Supplier
 9. How will u make network call in Micro services. RestTemplate vs 3rd party library vs web-client
 
-#EPAM
+# EPAM
 
 1. Internal working of Hashset
 2. Given a class make it immutable
@@ -51,7 +51,7 @@ filter even number, square it and return average of it.
 3. Given list of rating of children in school. Find the min number of candy required. If the child are adjacent then higher rating child should get more.
 ratings[] = {1 2 3 4}
 
- #Infinite
+ # Infinite
 1. what is Microservice architecture
 2. What is API gateway and loadbalancer
 3. Annotation used in testing. what is mock and stubbing
