@@ -15,6 +15,7 @@
 7. Stream can be used in kotlin
 8. Tell me functional interface: Predicate, Consumer, Supplier
 9. How will u make network call in Micro services. RestTemplate vs 3rd party library vs web-client
+10. Design pattern used in micro-services
 
 # EPAM
 
