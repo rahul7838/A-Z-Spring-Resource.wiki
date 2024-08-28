@@ -51,4 +51,30 @@ filter even number, square it and return average of it.
 3. Given list of rating of children in school. Find the min number of candy required. If the child are adjacent then higher rating child should get more.
 ratings[] = {1 2 3 4}
 
+ #Infinite
+1. what is Microservice architecture
+2. What is API gateway and loadbalancer
+3. Annotation used in testing. what is mock and stubbing
+4. Thread lifecycle
+5. Internal working of HashMap and what is hash-collision
+6. Design pattern used in Spring boot
+7. Difference between spring boot and spring
+8. what is dependency injection
+9. what is @Qualifier & @Primary
+10. RestTemplate vs webclient
+11. Find the unique element using Java 8. 
+```
+
+/**
+ * List<Integer> list1 = Arrays.asList(1,2,3,4,5)
+    List<Integer> list2 = Arrays.asList(5,6,4,8,9,10)
  
+    Output = 1,2,3,6,8,9,10
+ 
+ * 
+ * /
+Hint : Using stream
+```
+12. When to use ArrayList and LinkedList
+13. New features in Java 8
+14. 
