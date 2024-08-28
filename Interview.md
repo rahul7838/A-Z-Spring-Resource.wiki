@@ -16,6 +16,7 @@
 8. Tell me functional interface: Predicate, Consumer, Supplier
 9. How will u make network call in Micro services. RestTemplate vs 3rd party library vs web-client
 10. Design pattern used in micro-services
+11. What is RPC. What the ways with which we can communicate like https and what more?
 
 # EPAM
 
