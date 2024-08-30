@@ -81,7 +81,7 @@ Hint : Using stream
 13. New features in Java 8
 14. What is Optional and why we used them.
 
-#Altimetrik with HR-1
+# Altimetrik with HR-1
 
 1. what is @Transaction process flow
 2. will it work /abc and /abc/{id} id being optional. 
@@ -100,3 +100,26 @@ Print this matrix given an input 5
 
 ```
 8. 
+
+# Altemetrik HR-2
+1. Solve using Stream. Given a string  String s = "eeeabbacdccdbfgfgf"; find the count of character. Write the program in online compiler.
+2. Write a function which take list of flight and return list in the ascending order sorted by scheduledTime
+```
+class Flight {
+            String name;
+            Long scheduledTime;
+}
+
+```
+3. How to make class immutable. Lets suppose we have a class with field hash map. how will u make it immutable.
+4. @Primary, @Qualifier, @ControlAdvice. 
+5. How we can do dependency injection. what are the annotations used for dependency injection. Answer By setter and constructor
+6. Thread's wait and join. what is the difference.
+7. What is the enhancement done to HashMap in java 8. What is the worst time complexity of HashMap.
+8. Java 8 feature. 
+9. What is Functional interface.
+10. what if 1 functional interface extend another functional interface. Answer: It will give compile time error.
+11. Optional
+12. 
+
+
