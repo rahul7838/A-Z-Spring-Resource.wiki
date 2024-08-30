@@ -80,3 +80,23 @@ Hint : Using stream
 12. When to use ArrayList and LinkedList
 13. New features in Java 8
 14. What is Optional and why we used them.
+
+#Altimetrik with HR-1
+
+1. what is @Transaction process flow
+2. will it work /abc and /abc/{id} id being optional. 
+3. Difference between immutable and singleton
+4. If we do injection in a class using constructor and setter at the same time. What will happen.
+5. Mongo DB
+6. Kafka messaging is designed to read only one message. How we can make it read 2 times every message.
+7.
+```
+Print this matrix given an input 5
+55555 
+54444 
+54333 
+54322 
+54321 
+
+```
+8. 
