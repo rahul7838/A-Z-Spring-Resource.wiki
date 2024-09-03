@@ -122,4 +122,27 @@ class Flight {
 11. Optional
 12. 
 
+# 
+1. Stream apis
+```
+String s = "Test Java Example"
+1. Find the count of character
+2. Find 2nd most repeated character
+3. Order in ascending order of Character. a -> b -> c (Use TreeMap)
+4. 2nd least frequent element
+5. what are the changes done in Hashmap in java 8
+6. what are the memory optimisation done in java 8
+```
+
+2. What are the design pattern u have used in Micro-service
+3. What in kafka we have read the message but the it result in error. can we read it again.
+4. Have u implemented amazon SNS
+5. How did u check the logs or manages the log of the spring application. E.g. Splunk 
+6. How you have implemented the authentication in your application. How oauth2 works.
+7. Design pattern  u have used in code.
+8. Dependency injection. what are used case for constructor injection and setter injection
+9. If one micro service return error how do u manage or propagate that error. 
+10. How u test apis 
+11. For multi threading which framework u have used. CompletableFuture, Future, Callable. Methods used in executor framework.
+12. 
 
