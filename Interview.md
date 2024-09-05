@@ -174,7 +174,7 @@ String s = "Test Java Example"
 20. what are the things u check in ur CI-CD pipeline.
 21. 
 
-HR has porvided following docs for preparation.
+# HR has porvided following docs for preparation.
 For 1st round 
 First round Skills - CoreJava Concepts, Java8 coding, stream api,Hushmaps, java8 features, Exceptjon Handling, Memory Management (may be), Java Collections, multithreading, oops concepts, serialisations(may be), Garbage Collector, Volatile Keyword knowledge, solid principals.  Please look into this things in first round of discussion.
 
