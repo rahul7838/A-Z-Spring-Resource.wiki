@@ -160,8 +160,8 @@ String s = "Test Java Example"
 10. What is Spring IOC. 
 11. Which Micro-services pattern u are aware?
 12. List Java 8 features.
-13. Stream terminal operator and normal operator. 
-14. TreeMap vs HashMap. Can we have custom sorted in TreeMap.
+13. Stream terminal operator and normal operator difference. 
+14. TreeMap vs HashMap. Can we have custom sorting in TreeMap.
 15. Write problem asked
 ```
 
