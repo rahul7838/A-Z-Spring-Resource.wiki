@@ -146,3 +146,26 @@ String s = "Test Java Example"
 11. For multi threading which framework u have used. CompletableFuture, Future, Callable. Methods used in executor framework.
 12. How to make map read only. Meaning u cannot change or update the value of map.
 
+# EPAM - 2nd round
+
+1. Best practices for Rest APis.
+2. What is Rest 
+3. we want to put Some class as hashmap key. what need to be taken care. Ans. Make it immutable.
+4. what is domain driven in backend apis.
+5. what is lifecycle of bean. how to manage them.
+6. What are the advantages of using spring boot. How does it help in scaling. 
+7. How to select sql or nosql database. (Read about CAP Theorem)
+8. how to improve the performance of database. (Index and what else)
+9. What are the ways of dependency injection. Which one would u prefer and y?
+10. What is Spring IOC. 
+11. Which Micro-services pattern u are aware?
+12. List Java 8 features.
+13. Stream terminal operator and normal operator. 
+14. TreeMap vs HashMap. Can we have custom sorted in TreeMap.
+15. Write problem asked
+```
+
+
+```
+16. Difference between functional interface and normal interface. Can functional interface have default and static method.
+17. 
