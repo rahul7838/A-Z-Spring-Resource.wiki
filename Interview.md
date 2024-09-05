@@ -168,4 +168,22 @@ String s = "Test Java Example"
 
 ```
 16. Difference between functional interface and normal interface. Can functional interface have default and static method.
-17. 
+17. Please tell about Testing pyramid.
+18. How would you write a unit test case for a given class.
+19. Which framework do u use for testing in your application
+20. what are the things u check in ur CI-CD pipeline.
+21. 
+
+HR has porvided following docs for preparation.
+For 1st round 
+First round Skills - CoreJava Concepts, Java8 coding, stream api,Hushmaps, java8 features, Exceptjon Handling, Memory Management (may be), Java Collections, multithreading, oops concepts, serialisations(may be), Garbage Collector, Volatile Keyword knowledge, solid principals.  Please look into this things in first round of discussion.
+
+For 2nd round
+
+![doc1](https://github.com/user-attachments/assets/5122fe78-5b4a-4550-ac67-e08d1d5687f4)
+![doc3](https://github.com/user-attachments/assets/0a8ff344-5d33-407b-84b1-5bb130aee90d)
+![doc4](https://github.com/user-attachments/assets/bf0f58e7-756a-4519-b38e-55dc9ce45a86)
+![doc5](https://github.com/user-attachments/assets/d4d46a59-6acd-45f5-a027-d6e8adefe942)
+![doc2](https://github.com/user-attachments/assets/33c2d531-502e-4a48-9031-ee871e1b7631)
+
+
