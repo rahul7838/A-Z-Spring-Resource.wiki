@@ -172,7 +172,8 @@ String s = "Test Java Example"
 18. How would you write a unit test case for a given class.
 19. Which framework do u use for testing in your application
 20. what are the things u check in ur CI-CD pipeline.
-21. 
+21. Pros and cons of using micro-service and monolithic service.
+22. 
 
 # HR has porvided following docs for preparation.
 For 1st round 
