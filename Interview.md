@@ -164,6 +164,14 @@ String s = "Test Java Example"
 14. TreeMap vs HashMap. Can we have custom sorting in TreeMap.
 15. Write problem asked
 ```
+Given a List<List<String>(accounts) where List<String> represent account. The account 1st index is always name and remaining element is emails. Merge the 2 account such that name is common and at-least 1 common email.
+For example. 
+[
+["rahul", ],
+[],
+[],
+[]
+]
 
 
 ```
