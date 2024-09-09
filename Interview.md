@@ -167,10 +167,10 @@ String s = "Test Java Example"
 Given a List<List<String>(accounts) where List<String> represent account. The account 1st index is always name and remaining element is emails. Merge the 2 account such that name is common and at-least 1 common email.
 For example. 
 [
-["rahul", ],
-[],
-[],
-[]
+["rahul", rahul1@gmail.com, rahul_internal@gmail.com],
+["rahul", rahul1@gmail.com, rahul_error@gmail.com],
+[Mira, mira@gmail.com],
+["rahul", rahul_somethingelse@gmail.com]
 ]
 
 
