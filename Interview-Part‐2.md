@@ -1,5 +1,5 @@
 # 2nd round Brevan Howard (Tech-1)
-(Already had 1 Cultural and tech fix round.)
+(Already had 1 Cultural and tech fit round.)
 1. What is difference between monolithic and micro-services architecture.
 2. Kotlin questions, coroutine, sealed class, extension function
 3. Write SQL query. Given an employee table find all rows with same salary.
