@@ -1,0 +1,20 @@
+# Brevan Howard Tech-1
+1. What is difference between monolithic and micro-services architecture.
+2. Kotlin questions, coroutine, sealed class, extension function
+3. Write SQL query. Given an employee table find all rows with same salary.
+4. how u implement CSRF.
+5. Message broker?
+6. How u manage encryption?
+6. How would u implement security?
+7. Problem statement 
+```
+given an array of number keep all the duplicate number first and then keep unique number
+2 3 4 2 4 5 3 6 1
+2 2 3 3 4 4 5 6 1
+```
+8. Difference between abstract factory and factory design pattern.
+9. Name design pattern.
+10. How would u implement authentication and authorisation.
+11. SQL characteristics
+12. how would u improve the performance of Query 
+13. 
