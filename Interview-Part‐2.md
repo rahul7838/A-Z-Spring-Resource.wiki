@@ -17,4 +17,9 @@ given an array of number keep all the duplicate number first and then keep uniqu
 10. How would u implement authentication and authorisation.
 11. SQL characteristics
 12. how would u improve the performance of Query 
-13. 
+13. What is difference between abstract class and interface
+14. Tell about the OOPs concept
+15. HashTable vs ConcurrenthashMap?
+16. Collection vs Collections.
+17. Give real example of Liskosiv principle and interface segregation.
+18. 
