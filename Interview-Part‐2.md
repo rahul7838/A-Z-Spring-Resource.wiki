@@ -1,4 +1,4 @@
-# 2nd round Brevan Howard Tech-1
+# 2nd round Brevan Howard (Tech-1)
 (Already had 1 Cultural and tech fix round.)
 1. What is difference between monolithic and micro-services architecture.
 2. Kotlin questions, coroutine, sealed class, extension function
