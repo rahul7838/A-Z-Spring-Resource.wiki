@@ -24,3 +24,42 @@ given an array of number keep all the duplicate number first and then keep uniqu
 16. Collection vs Collections.
 17. Give real example of Liskosiv principle and interface segregation.
 18. what are different types of indexation
+19. What is lock and unlock in Kotlin
+20. 
+
+# 1st Round Tech
+
+1. Kotlin Coroutine.
+2. Mockito, ArguementCapture.
+3. Coding 
+```
+# array of n elements -> [a, b, c.... n]
+# Maximum sum of n-1 elements
+# Minimum sum of n-1 elements
+
+
+# 1 2 -1 -3 4 maxSum = 6, minSum = -1
+
+#
+
+public Integer maxSum(List<Integer> list) {
+
+  Integer minValue = list.get(0);
+  Integer totalSum = 0;
+  Integer s = list.size();
+  
+  for(int i = 0; i<s; i++) {
+      Integer temp = list.get(i);
+      total = total + temp;
+       if(minValue > temp) {
+           minValue = temp;
+       }
+  }
+   totalSum = totalSum - minValue;
+  
+  return totalSum;
+}
+```
+4. Do u manage CI/CD or its different Ops team.
+5. U scrum frame-work? Do u follow all ceremonies. Spring planning, PI planning, Spring refinement, demo, spring retrospective.
+6. Do u use sonar cube? 
