@@ -2,10 +2,9 @@
 * Integer search 
 * String search 
 
-
-# String Search 
-* String in SQL (Like firstName, username): 
-* Full text search (big description): Elastic search
+# String Search (Most of the website search is important functionality talk about Netflix, Amazon, stack overflow twitter, face-book)
+* String search in SQL (Like first Name, username): 
+* Full text search (big description): Elastic search (Educative)
 
 # CAP Theorem (Understand different pattern of DB design when requirement is different)
 1. When consistency and availability is priority. 
@@ -13,3 +12,19 @@
 3. When consistency and partitioning is priority
 
 ![image](https://github.com/user-attachments/assets/f505f036-7f25-42d8-8895-0be12f9ce070)
+
+ # SQL 
+1. Indexing in SQL works internally
+2. Normalization forms
+3. ACID in SQL
+4. Search integer and search string how it works internally
+5. Design SQL database.
+6. Anti-pattern in SQL
+
+
+# Micro-service design pattern
+1. Anti pattern in Micro-service design pattern
+
+# Technical Term 
+1. Fan-out service
+2. Sharding 
