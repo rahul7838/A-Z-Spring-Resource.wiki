@@ -27,7 +27,7 @@ given an array of number keep all the duplicate number first and then keep uniqu
 19. What is lock and unlock in Kotlin
 20. 
 
-# 1st Round Tech
+# HILTI 1st Round Tech
 
 1. Kotlin Coroutine.
 2. Mockito, ArguementCapture.
