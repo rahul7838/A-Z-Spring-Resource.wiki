@@ -20,6 +20,7 @@
 4. Search integer and search string how it works internally
 5. Design SQL database.
 6. Anti-pattern in SQL
+7. Relationship 1->1, 1->n(many), n(many)->n(many)
 
 
 # Micro-service design pattern
