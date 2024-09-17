@@ -14,8 +14,8 @@
 ![image](https://github.com/user-attachments/assets/f505f036-7f25-42d8-8895-0be12f9ce070)
 
  # SQL 
-1. Indexing in SQL works internally
-2. Normalization forms
+1. Indexing in SQL works internally (which data-structure used for indexing)
+2. Normalisation forms
 3. ACID in SQL
 4. Search integer and search string how it works internally
 5. Design SQL database.
@@ -24,6 +24,7 @@
 
 # Micro-service design pattern
 1. Anti pattern in Micro-service design pattern
+2. Micro-design pattern
 
 # Technical Term 
 1. Fan-out service
