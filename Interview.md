@@ -27,7 +27,7 @@
 3. Sealed class and data class
 4. Open and public
 5. SOLID principles
-6. How to Validate dto field for @post and @put method.
+6. How to Validate dto field for @post and @put method. Method level security
 7. Problem 
 ```
 Country table find all list of country in asc order. India should be at the top.
@@ -37,6 +37,11 @@ Country table find all list of country in asc order. India should be at the top.
 ```
 add all the modulus values. Modulus value will be 1 or 0.  
 ```
+9. Define logging mechanism where we can calculate number of api end point hit per day by users. 
+```
+we can use interceptor or filter to do the same.
+```
+
 
 # EPAM
 
