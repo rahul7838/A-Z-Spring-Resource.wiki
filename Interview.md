@@ -18,6 +18,26 @@
 10. Design pattern used in micro-services
 11. What is RPC. What the ways with which we can communicate like https and what more?
 
+
+
+# Infogain 2 
+
+1. How to write immutable class
+2. Design pattern, How to implement factory patter
+3. Sealed class and data class
+4. Open and public
+5. SOLID principles
+6. How to Validate dto field for @post and @put method.
+7. Problem 
+```
+Country table find all list of country in asc order. India should be at the top.
+
+```
+8. Find count of even number from given list of integer. But u can not use == operator.
+```
+add all the modulus values. Modulus value will be 1 or 0.  
+```
+
 # EPAM
 
 1. Internal working of Hashset
