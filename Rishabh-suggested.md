@@ -22,6 +22,7 @@
 6. Anti-pattern in SQL
 7. Relationship 1->1, 1->n(many), n(many)->n(many)
 8. Different Types of Indexation in SQL
+9. Uses cases, Benefits for point (1 to 8). Like when should we use indexation. What are the benefit of indexation. 
 
 
 # Micro-service design pattern
