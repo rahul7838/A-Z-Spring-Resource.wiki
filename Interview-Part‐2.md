@@ -63,3 +63,6 @@ public Integer maxSum(List<Integer> list) {
 4. Do u manage CI/CD or its different Ops team.
 5. U scrum frame-work? Do u follow all ceremonies. Spring planning, PI planning, Spring refinement, demo, spring retrospective.
 6. Do u use sonar cube? 
+
+# HILT Round 2
+1. Given problem statement. Given the list of hirFind the number of house receiving sun light
