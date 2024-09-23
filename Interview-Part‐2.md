@@ -70,3 +70,13 @@ public Integer maxSum(List<Integer> list) {
 heights [8,2,3,4,5,8,9,20]
 house-8,9,20 will receive sun lights.
 ```
+
+# Qatar Airways
+1. How would u do performance testing on APIs. Stress testing. What are the ways to do performance testing in spring boot.
+2. What is the process involved in production release.
+3. how would u find memory leak in spring boot.
+4. Tell me some design principle of Micro-service
+5. What is memory improvement from java 8 compared to java 7.
+6. If we have bot attack on our apis. How we will stop.
+7. Which tool to use to automate the testing of api integration in CI/CD.
+
