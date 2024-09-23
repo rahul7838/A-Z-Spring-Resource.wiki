@@ -64,5 +64,9 @@ public Integer maxSum(List<Integer> list) {
 5. U scrum frame-work? Do u follow all ceremonies. Spring planning, PI planning, Spring refinement, demo, spring retrospective.
 6. Do u use sonar cube? 
 
-# HILT Round 2
-1. Given problem statement. Given the list of hirFind the number of house receiving sun light
+# HILTI Round 2
+1. Given problem statement. Given the list of heights of houses. Find the number of house receiving sun light. 
+```
+heights [8,2,3,4,5,8,9,20]
+house-8,9,20 will receive sun lights.
+```
