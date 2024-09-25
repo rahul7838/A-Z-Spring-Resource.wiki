@@ -82,5 +82,5 @@ house-8,9,20 will receive sun lights.
 8. How will do input validation for your api request. (Method level security)
 9. What is Runner in unit testing
 10. JVM architecture component.
-11. In one data per micro-service architecture. Do we have one schema or per schema per database.
+11. In one database per micro-service architecture. Do we have one schema or per schema per database.
 
