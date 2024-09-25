@@ -81,5 +81,6 @@ house-8,9,20 will receive sun lights.
 7. Which tool to use to automate the testing of api integration in CI/CD.
 8. How will do input validation for your api request. (Method level security)
 9. What is Runner in unit testing
-10. 
+10. JVM architecture component.
+11. 
 
