@@ -105,7 +105,9 @@ house-8,9,20 will receive sun lights.
 17. Suppose we have 2 main application class with @sprinbootApplication. some time we want to execute main1 and some time main2. How to do tha t which annotation is used?
 18. Have u used Resillance4j or Bucket4j?
 19. CAP theorem 
-20. How would you unit test the Exception part of your code. (assertThrow)
+20. How would you unit test the Exception part of your code. (assertThrows)
 21. What is powerMockito, mockito.
+22. Spring security. How to do authentication of the user?
+23. 
 
 
