@@ -101,6 +101,8 @@ house-8,9,20 will receive sun lights.
 13. LinkedHashMap, Blocking Queue?
 14. How to create multiple instance in Spring boot when creating Bean?
 15. How to manage scope and lifecycle of beans.
-16. 
+16. How to handle different profile in spring boot (environment, like dev, test etc)
+17. Suppose we have 2 main application class with @sprinbootApplication. some time we want to execute main1 and some time main2. How to do tha t which annotation is used?
+18. 
 
 
