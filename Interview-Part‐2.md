@@ -84,3 +84,23 @@ house-8,9,20 will receive sun lights.
 10. JVM architecture component.
 11. In one database per micro-service architecture. Do we have one schema or per schema per database.
 
+# GSPANN (Williom Sonama) 
+
+1. Hibernate related question (Cascading, )
+2. Spring AOP related question
+3. Kafka (Topic, partition, Messages, offset)
+4. Saga Pattern, Micro-service design pattern
+5. Deisgn pattern (State pattern, Strategy pattern, Proxy pattern)
+6. When we have db per micro-service. How 2 micro service communicate.
+7. ThreeSum, TwoSum, Balanced brackets
+8. Which logging 3rd party framework u use?
+9. What is servlet? Is servlet part of spring framework?
+10. Given a scenario. where we have 1 service to show product another service to add product to cart. then another service to checkout. and the payment service. How does this service communicate each other?
+11. How would u implement rate limit to your application
+12. How to Prevent DDOS attack. Which spring framework can be used?
+13. LinkedHashMap, Blocking Queue?
+14. How to create multiple instance in Spring boot when creating Bean?
+15. How to manage scope and lifecycle of beans.
+16. 
+
+
