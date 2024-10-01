@@ -108,6 +108,7 @@ house-8,9,20 will receive sun lights.
 20. How would you unit test the Exception part of your code. (assertThrows)
 21. What is powerMockito, mockito.
 22. Spring security. How to do authentication of the user?
-23. 
+23. What is difference between dos and DDOS?
+24. Is it possible to update from post? If yes, them why do we have put. If we can do the things from post?
 
 
