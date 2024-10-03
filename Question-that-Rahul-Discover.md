@@ -30,3 +30,8 @@
 1. Different type of transport layer.
 2. What is TCP and TLS
 3. 
+
+# Miscellaneous
+
+1. What are different programming paradigm.
+2. 
