@@ -9,7 +9,8 @@
 7. How to encrypt communication using https or with other api architecture 
 8. Messaging : pub/sub, multicast, Fan out 
 9. How would you handle API versioning
-10. What is API
+10. What is API and what are different types of API.
+11. 
 
 
 # Database
