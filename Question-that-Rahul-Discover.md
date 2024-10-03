@@ -1,7 +1,7 @@
 # API Architecture
 
 1. REST VS SOAP VS RPC VS GraphQL
-2. What is REST Principles.
+2. What is REST Principles. (https://www.youtube.com/watch?v=JYNYv8jJQTE)
 3. What is different between REST and Http
 4. What is difference between PUT AND POST. If we can use post to update why we need put.
 5. What is difference between Http and Https.
