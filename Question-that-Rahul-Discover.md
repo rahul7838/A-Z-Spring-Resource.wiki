@@ -24,3 +24,9 @@
 
 # Micro-service 
 1. Design Principles of Micro-service
+2. Micro-service communication pattern
+
+# Transport layer.
+1. Different type of transport layer.
+2. What is TCP and TLS
+3. 
