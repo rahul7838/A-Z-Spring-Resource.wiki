@@ -1,0 +1,25 @@
+# API Architecture
+
+1. REST VS SOAP VS RPC VS GraphQL
+2. What is REST Principles.
+3. What is different between REST and Http
+4. What is difference between PUT AND POST. If we can use post to update why we need put.
+5. What is difference between Http and Https.
+6. What are different communication pattern in micro-service.
+7. How to encrypt communication using https or with other api architecture 
+8. Messaging : pub/sub, multicast, Fan out 
+9. How would you handle API versioning
+10. 
+
+
+# Database
+
+1. What is shardding
+2. What is eventual consistency and what are its ways.
+3. CAP theorem
+4. SQL, NoSQL Design principle
+5. 
+
+
+# Micro-service 
+1. Design Principles of Micro-service
