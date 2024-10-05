@@ -15,7 +15,7 @@
 
 # Database
 
-1. What is shardding
+1. What is shardding and what is Partioning
 2. What is eventual consistency and what are its ways.
 3. CAP theorem
 4. SQL, NoSQL Design principle
@@ -25,11 +25,18 @@
 # Micro-service 
 1. Design Principles of Micro-service
 2. Micro-service communication pattern
+3. Micro-service design pattern
+4. 
+
 
 # Transport layer.
 1. Different type of transport layer.
 2. What is TCP and TLS
 3. 
+
+# Mutli-Threading
+1. What are multi threading design pattern.(what are the design pattern used for communication between threads?)
+2. 
 
 # Miscellaneous
 
