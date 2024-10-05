@@ -110,5 +110,6 @@ house-8,9,20 will receive sun lights.
 22. Spring security. How to do authentication of the user?
 23. What is difference between dos and DDOS?
 24. Is it possible to update from post? If yes, them why do we have put. If we can do the things from post?
+25. How parallel stream work internally.
 
 
