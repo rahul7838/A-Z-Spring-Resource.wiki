@@ -7,3 +7,5 @@ Grafana Alternatives: Kibana, Tableau, Power BI.
 
 Log management systems (e.g., Elastic Stack, Loki) to search for specific timestamps or error patterns.
 Splunk
+
+Logback, slf4j logging framework for java spring boot.
