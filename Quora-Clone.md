@@ -2,4 +2,8 @@
 
 Common Alternatives
 Prometheus Alternatives: InfluxDB, Datadog, Zabbix.
+
 Grafana Alternatives: Kibana, Tableau, Power BI.
+
+Log management systems (e.g., Elastic Stack, Loki) to search for specific timestamps or error patterns.
+Splunk
