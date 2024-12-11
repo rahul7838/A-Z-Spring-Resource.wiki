@@ -9,3 +9,10 @@ Log management systems (e.g., Elastic Stack, Loki) to search for specific timest
 Splunk
 
 Logback, slf4j logging framework for java spring boot.
+
+- Web security vulnerability
+* XSS 
+* CRSF
+* CORS
+* SQL Injection
+
