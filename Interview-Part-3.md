@@ -11,7 +11,9 @@ Class interface:
  
 write unit test to validate it. Make it generic. Make it thread safe. ReadWriteLock in Java, Mutex in Kotlin. 
 
-`class Unique<T: Comparable<T>>(private val numberOfUniqueValues: Int) {
+`
+
+class Unique<T: Comparable<T>>(private val numberOfUniqueValues: Int) {
 
     private val setOfNumber = mutableSetOf<T>()
     private val minHeap = PriorityQueue<T>()
@@ -32,4 +34,6 @@ write unit test to validate it. Make it generic. Make it thread safe. ReadWriteL
     }
 
 
-}`
+}
+
+`
