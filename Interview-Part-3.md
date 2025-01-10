@@ -633,3 +633,84 @@ The text emphasizes that you need to analyze your specific use case to determine
 - The actual performance impact in your specific scenario
 
 For example, this lock would be ideal for a cache that is frequently read but rarely updated, running on a multi-core system with many threads. However, it might not be suitable for a data structure that has frequent writes or very quick read operations.
+
+## Cache access with mutiple reader and writer.
+
+Let me explain this code which demonstrates a classic reader-writer scenario using a cache implementation.
+
+The program demonstrates concurrent access to a cache (implemented as a HashMap) where:
+1. Multiple readers can read simultaneously
+2. Only one writer can write at a time
+3. When a writer is writing, no reader can read
+4. When readers are reading, no writer can write
+
+Here's the breakdown of key components:
+
+1. The Cache Setup:
+```java
+HashMap<String, Object> cache = new HashMap<>();
+ReentrantReadWriteLock lock = new ReentrantReadWriteLock();
+cache.put("key", -1); // Initial value
+```
+- A HashMap is used as a simple cache with a single key-value pair
+- A ReentrantReadWriteLock provides the read-write locking mechanism
+
+2. Thread Pool:
+```java
+ExecutorService es = Executors.newFixedThreadPool(15);
+```
+- Creates a thread pool with 15 threads
+- Used to execute 1 writer and 4 reader tasks
+
+3. The Writer Thread:
+```java
+static void writerThread(HashMap<String, Object> cache, ReadWriteLock lock) {
+    for (int i = 0; i < 9; i++) {
+        Thread.sleep(random.nextInt(50));  // Random delay
+        lock.writeLock().lock();
+        try {
+            System.out.println("Acquired write lock");
+            cache.put("key", random.nextInt(1000));
+        } finally {
+            lock.writeLock().unlock();
+        }
+    }
+}
+```
+- Attempts to write 9 times with random delays
+- Acquires a write lock before updating the cache
+- Writes a random value between 0-999
+- Always releases the lock using finally block
+
+4. The Reader Thread:
+```java
+static void readerThread(HashMap<String, Object> cache, ReadWriteLock lock) {
+    for (int i = 0; i < 3; i++) {
+        Thread.sleep(random.nextInt(100));  // Random delay
+        lock.readLock().lock();
+        try {
+            System.out.println("Acquire read lock and reading key = " + cache.get("key"));
+        } finally {
+            lock.readLock().unlock();
+        }
+    }
+}
+```
+- Each reader reads 3 times with random delays
+- Acquires a read lock before reading
+- Multiple readers can hold read locks simultaneously
+- Always releases the lock using finally block
+
+The key synchronization properties provided by ReentrantReadWriteLock are:
+- Multiple readers can read simultaneously (shared lock)
+- Only one writer can write at a time (exclusive lock)
+- When a writer holds the lock, no readers can acquire it
+- When one or more readers hold the lock, no writer can acquire it
+
+This implementation demonstrates a common pattern in caching systems where:
+- Reading stale data is acceptable
+- Writer updates periodically
+- Data consistency during writes is maintained
+- Multiple readers can access data concurrently for better performance
+
+The random delays simulate real-world scenarios where reads and writes happen at unpredictable intervals, making this a realistic example of cache synchronization.
