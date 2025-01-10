@@ -39,7 +39,7 @@ class Unique<T: Comparable<T>>(private val numberOfUniqueValues: Int) {
 ```
 
 
-Let me analyze the different thread safety options for your Unique<T> class and recommend the best approach:
+## Let me analyze the different thread safety options for your Unique<T> class and recommend the best approach:
 
 1. **Using synchronized keyword**:
 ```kotlin
