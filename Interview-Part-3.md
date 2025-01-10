@@ -339,3 +339,60 @@ fun `test deterministic behavior`() = runBlocking {
 ```
 
 Remember: Thread safety is about preventing data corruption and race conditions, not about guaranteeing execution order. If you need specific ordering or states in your tests, you need to explicitly control the execution flow using coroutine mechanisms or synchronization primitives.
+
+## Lock give more flexibility and functionality
+
+Let me explain these three points about Lock mechanisms in concurrent programming in simpler terms:
+
+1. `trylock()` - Non-blocking Lock Testing:
+   - Think of it like trying to open a bathroom door - you try the handle once
+   - If it's unlocked (available), you get in (acquire the lock) and the method returns true
+   - If it's locked (someone else has it), you immediately know you can't enter (returns false)
+   - You don't wait around - you immediately know if you got it or not
+   - Example:
+   ```java
+   Lock door = new Lock();
+   if (door.trylock()) {
+       // Got the lock, do something
+   } else {
+       // Couldn't get lock, do something else
+   }
+   ```
+
+2. `trylock(timeout)` - Lock with Timeout:
+   - Like waiting in line for a bathroom, but with a time limit
+   - You'll wait up to the specified time to get the lock
+   - If you get the lock within your timeout period, great!
+   - If time runs out before you get the lock, you give up and do something else
+   - Example:
+   ```java
+   Lock door = new Lock();
+   if (door.trylock(5000)) { // Wait up to 5 seconds
+       // Got the lock within 5 seconds
+   } else {
+       // Couldn't get lock within 5 seconds
+   }
+   ```
+
+3. Interruptible Lock:
+   - Like waiting for the bathroom, but someone can tap your shoulder to tell you to do something else
+   - While a thread is waiting to acquire the lock, it can be interrupted
+   - This is useful when you need to cancel a waiting thread
+   - Example:
+   ```java
+   Lock door = new Lock();
+   try {
+       door.lockInterruptibly();
+       // Got the lock
+   } catch (InterruptedException e) {
+       // Someone interrupted us while waiting
+   }
+   ```
+
+Real-world analogy:
+Imagine you're at a busy restaurant:
+1. `trylock()` is like checking if a table is free - you look once and immediately know
+2. `trylock(timeout)` is like waiting 30 minutes for a table, but leaving if you don't get one in that time
+3. Interruptible lock is like waiting for a table, but your friend can call you away at any time
+
+These mechanisms give you different ways to handle resource contention in concurrent programming, allowing your program to be more flexible and responsive rather than just getting stuck waiting indefinitely.
