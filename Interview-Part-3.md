@@ -396,3 +396,53 @@ Imagine you're at a busy restaurant:
 3. Interruptible lock is like waiting for a table, but your friend can call you away at any time
 
 These mechanisms give you different ways to handle resource contention in concurrent programming, allowing your program to be more flexible and responsive rather than just getting stuck waiting indefinitely.
+
+## Let me explain reentrant locks and reentrancy:
+
+A reentrant lock (also called recursive lock) is a synchronization mechanism that:
+
+1. Allows the same thread to acquire the same lock multiple times without deadlocking
+2. Keeps track of how many times the lock was acquired
+3. Requires the same number of unlocks as locks to fully release
+
+Here's a practical example:
+
+```java
+class ReentrantExample {
+    private ReentrantLock lock = new ReentrantLock();
+    
+    public void outer() {
+        lock.lock();  // First acquire
+        try {
+            // Do something
+            inner();  // Same thread can acquire lock again
+        } finally {
+            lock.unlock();
+        }
+    }
+    
+    public void inner() {
+        lock.lock();  // Second acquire by same thread
+        try {
+            // Do something else
+        } finally {
+            lock.unlock();
+        }
+    }
+}
+```
+
+Reentrancy in this context means that:
+- The same thread can "reenter" critical sections protected by the same lock
+- Each lock acquisition increases an internal counter
+- Each unlock decreases the counter
+- The lock is only fully released when the counter reaches zero
+
+Without reentrancy, the above code would deadlock because inner() would try to acquire a lock that's already held by the same thread.
+
+This is particularly useful when you have recursive methods or nested method calls that need to access shared resources protected by the same lock. The "finally" block is crucial because it ensures the lock gets released even if an exception occurs, preventing deadlocks.
+
+A real-world analogy would be like having a special key that:
+1. You can use multiple times to go deeper into a secure building
+2. Keeps track of how deep you've gone
+3. Requires you to "unlock" the same number of times to fully exit the building
