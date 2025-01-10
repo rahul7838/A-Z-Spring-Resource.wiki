@@ -225,3 +225,117 @@ fun `test to push the data`() {
     println(list)
     Assertions.assertEquals(expected, list)
 ```
+
+Ah, I see the issue. Making methods thread-safe with `@Synchronized` doesn't guarantee the order of execution or the final state when dealing with concurrent operations. Let me explain:
+
+1. **The Problem**:
+- Your test launches multiple coroutines that run concurrently
+- Even though each individual `push()` and `top()` operation is thread-safe, the order in which they execute is non-deterministic
+- The test also mixes concurrent (coroutines) and sequential operations
+- The test doesn't wait for coroutines to complete before checking the final result
+
+2. **Here's a corrected version of your test**:
+```kotlin
+@Test
+fun `test to push the data`() = runBlocking {
+    // Create a list of jobs to track all coroutine operations
+    val jobs = mutableListOf<Job>()
+    
+    // Launch coroutines and store their jobs
+    jobs += launch(Dispatchers.Default) { uniqueTest.push(1) }
+    jobs += launch(Dispatchers.Default) { uniqueTest.push(2) }
+    jobs += launch(Dispatchers.Default) { 
+        println("First top: ${uniqueTest.top()}")
+    }
+    jobs += launch(Dispatchers.Default) { uniqueTest.push(3) }
+    jobs += launch(Dispatchers.Default) { 
+        println("Second top: ${uniqueTest.top()}")
+    }
+    jobs += launch(Dispatchers.Default) { uniqueTest.push(4) }
+    jobs += launch(Dispatchers.Default) { 
+        println("Third top: ${uniqueTest.top()}")
+    }
+
+    // Wait for all coroutines to complete
+    jobs.forEach { it.join() }
+
+    // Now do the sequential operations
+    val expected = listOf(1, 2, 3, 4, 5, 6)
+    uniqueTest.push(1)
+    uniqueTest.push(2)
+    uniqueTest.push(3)
+    uniqueTest.push(4)
+    uniqueTest.push(5)
+    uniqueTest.push(6)
+    
+    val list = uniqueTest.top()
+    println("Final list: $list")
+    assertEquals(expected, list)
+}
+```
+
+3. **If you want to test specific ordering**, you need to chain the operations:
+```kotlin
+@Test
+fun `test ordered operations`() = runBlocking {
+    val result = mutableListOf<List<Int>>()
+    
+    // Chain operations to ensure specific order
+    launch(Dispatchers.Default) {
+        uniqueTest.push(1)
+        result.add(uniqueTest.top())
+        
+        uniqueTest.push(2)
+        result.add(uniqueTest.top())
+        
+        uniqueTest.push(3)
+        result.add(uniqueTest.top())
+    }.join() // Wait for completion
+
+    // Now you can make assertions about the intermediate states
+    assertEquals(listOf(1), result[0])
+    assertEquals(listOf(1, 2), result[1])
+    assertEquals(listOf(1, 2, 3), result[2])
+}
+```
+
+4. **Important Points about Thread Safety**:
+- Thread safety ensures that individual operations won't corrupt the data structure
+- It doesn't guarantee:
+  - The order of operations between threads
+  - The timing of operations
+  - The intermediate states when multiple threads are operating
+- If you need specific ordering or states, you need to:
+  - Either chain the operations explicitly
+  - Or use synchronization mechanisms like CountDownLatch or barriers
+  - Or wait for all operations to complete before making assertions
+
+5. **If you need deterministic testing**, consider:
+```kotlin
+@Test
+fun `test deterministic behavior`() = runBlocking {
+    val barrier = CyclicBarrier(3) // For 3 operations
+    
+    launch(Dispatchers.Default) {
+        barrier.await()
+        uniqueTest.push(1)
+    }
+    
+    launch(Dispatchers.Default) {
+        barrier.await()
+        uniqueTest.push(2)
+    }
+    
+    launch(Dispatchers.Default) {
+        barrier.await()
+        uniqueTest.push(3)
+    }
+    
+    delay(100) // Give time for operations to complete
+    
+    val result = uniqueTest.top()
+    assertTrue(result.containsAll(listOf(1, 2, 3)))
+}
+```
+
+Remember: Thread safety is about preventing data corruption and race conditions, not about guaranteeing execution order. If you need specific ordering or states in your tests, you need to explicitly control the execution flow using coroutine mechanisms or synchronization primitives.
