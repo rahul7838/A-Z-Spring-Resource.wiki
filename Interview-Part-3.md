@@ -194,3 +194,34 @@ However, if you have:
 Then consider option 4 (Atomic Reference with Copy-on-Write collections), despite its complexity.
 
 The synchronized keyword (option 1) would be too coarse-grained, and ReentrantLock (option 2) doesn't provide significant advantages over synchronized in this specific case unless you need its additional features like timeouts or fairness policy.
+
+## Thread safety
+
+```
+@Test
+fun `test to push the data`() {
+    CoroutineScope(Dispatchers.Default).launch {
+        uniqueTest.push(1)
+    }
+    CoroutineScope(Dispatchers.Default).launch {
+        uniqueTest.push(2)
+    }
+    CoroutineScope(Dispatchers.Default).launch {
+        println(uniqueTest.top())
+    }
+    CoroutineScope(Dispatchers.Default).launch {
+        uniqueTest.push(3)
+    }
+    CoroutineScope(Dispatchers.Default).launch {
+        println(uniqueTest.top())
+    }
+    CoroutineScope(Dispatchers.Default).launch {
+        uniqueTest.push(4)
+    }
+    CoroutineScope(Dispatchers.Default).launch {
+        println(uniqueTest.top())
+    }
+    val list = uniqueTest.top()
+    println(list)
+    Assertions.assertEquals(expected, list)
+```
