@@ -446,3 +446,74 @@ A real-world analogy would be like having a special key that:
 1. You can use multiple times to go deeper into a secure building
 2. Keeps track of how deep you've gone
 3. Requires you to "unlock" the same number of times to fully exit the building
+
+## Fair Mode
+
+Let me break down this paragraph about fair mode in ReentrantLock:
+
+1. Fair Mode vs Unfair Mode:
+```java
+// Fair mode enabled
+ReentrantLock fairLock = new ReentrantLock(true);
+
+// Unfair mode (default)
+ReentrantLock unfairLock = new ReentrantLock(false);
+```
+
+2. How they work:
+- Fair Mode:
+  - Works like a proper queue - first come, first served
+  - If Thread A has been waiting longer than Thread B, Thread A gets the lock first
+  - Prevents starvation (no thread waits indefinitely)
+  - More predictable wait times between threads
+
+- Unfair Mode (Default):
+  - No guaranteed order
+  - Any thread can get the lock when it becomes available
+  - Some threads might get lucky and acquire the lock multiple times while others wait
+  - Can lead to starvation of some threads
+
+3. Performance Trade-off:
+```java
+ReentrantLock fairLock = new ReentrantLock(true);
+
+// This will be slower in high-contention scenarios
+void fairMethod() {
+    fairLock.lock();
+    try {
+        // Critical section
+    } finally {
+        fairLock.unlock();
+    }
+}
+```
+
+Fair mode has lower throughput because:
+- It must maintain and check the waiting queue
+- Can't optimize by letting a recently active thread immediately reacquire the lock
+- Requires more context switching between threads
+
+4. Special Case - tryLock():
+```java
+ReentrantLock fairLock = new ReentrantLock(true);
+
+// This ignores fairness!
+if (fairLock.tryLock()) {
+    try {
+        // Critical section
+    } finally {
+        fairLock.unlock();
+    }
+}
+```
+
+The `tryLock()` method is special:
+- It ignores the fairness setting
+- Will grab the lock if it's free, even if other threads are waiting
+- This behavior only applies to tryLock() without a timeout parameter
+- With a timeout parameter, fairness is respected
+
+Think of it like this:
+- Fair mode is like a proper queue at a bank - first come, first served
+- Unfair mode is like a crowd around a counter - whoever pushes through gets served
+- tryLock() is like checking if the counter is free and jumping in, regardless of the queue
