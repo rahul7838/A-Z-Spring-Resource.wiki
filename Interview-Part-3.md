@@ -634,7 +634,7 @@ The text emphasizes that you need to analyze your specific use case to determine
 
 For example, this lock would be ideal for a cache that is frequently read but rarely updated, running on a multi-core system with many threads. However, it might not be suitable for a data structure that has frequent writes or very quick read operations.
 
-## Cache access with mutiple reader and writer.
+## Cache access with multiple reader and writer.
 
 Let me explain this code which demonstrates a classic reader-writer scenario using a cache implementation.
 
