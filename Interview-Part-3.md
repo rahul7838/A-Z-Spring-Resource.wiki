@@ -517,3 +517,87 @@ Think of it like this:
 - Fair mode is like a proper queue at a bank - first come, first served
 - Unfair mode is like a crowd around a counter - whoever pushes through gets served
 - tryLock() is like checking if the counter is free and jumping in, regardless of the queue
+
+## What are benefit of Reentrant Lock vs Synchronised keyword
+
+Let me compare reentrancy and synchronized blocks to explain their key benefits and tradeoffs:
+
+Reentrancy (using ReentrantLock) offers several advantages over synchronized blocks:
+
+1. Lock Flexibility
+- Reentrancy allows you to acquire and release locks in different methods/scopes
+- Synchronized blocks must be released in the same block they were acquired
+- This flexibility enables more complex locking patterns like:
+```java
+Lock lock = new ReentrantLock();
+
+void methodA() {
+    lock.lock();
+    try {
+        // Do something
+        methodB(); // Can acquire same lock again
+    } finally {
+        lock.unlock();
+    }
+}
+```
+
+2. Interruptible Locking
+- ReentrantLock allows thread interruption while waiting for locks
+- Synchronized blocks cannot be interrupted when waiting
+```java
+Lock lock = new ReentrantLock();
+try {
+    // Can be interrupted while waiting
+    lock.lockInterruptibly(); 
+    // Critical section
+} catch(InterruptedException e) {
+    // Handle interruption
+} finally {
+    lock.unlock();
+}
+```
+
+3. Timeout Support
+- ReentrantLock lets you specify timeouts for lock acquisition
+- Synchronized blocks will wait indefinitely
+```java
+if(lock.tryLock(1, TimeUnit.SECONDS)) {
+    try {
+        // Got the lock within 1 second
+    } finally {
+        lock.unlock();
+    }
+} else {
+    // Failed to get lock within timeout
+}
+```
+
+4. Lock Fairness
+- ReentrantLock can be configured for fair ordering
+- Synchronized blocks don't guarantee fairness
+```java
+// Creates fair lock where longest-waiting thread gets priority
+Lock fairLock = new ReentrantLock(true);
+```
+
+However, synchronized blocks have some advantages too:
+
+1. Simpler Syntax
+- Less verbose and easier to understand
+- Automatic lock release even with exceptions
+```java
+synchronized(this) {
+    // Critical section
+} // Lock automatically released
+```
+
+2. Built-in Language Support
+- No additional classes needed
+- JVM can potentially optimize better
+
+The choice between them depends on your needs:
+- Use synchronized for simple locking scenarios
+- Use ReentrantLock when you need the additional features like timeouts, interruption, or fairness
+- ReentrantLock is better for complex locking patterns or when you need more control
+
