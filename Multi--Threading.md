@@ -104,3 +104,96 @@ Thread Orchestration Tools (control execution order):
 These coordinate the sequence and timing of thread execution without necessarily protecting shared data.
 
 To illustrate this with a real-world example: imagine a car assembly line. Synchronization would be like ensuring two workers don't try to install the same part simultaneously (preventing conflicts). Orchestration would be like ensuring the wheels aren't installed before the axles are in place (controlling order).
+
+## Cyclic Barrier
+
+Let me explain CyclicBarrier by comparing it to a group of friends meeting for a road trip. Imagine you and your friends agree that no one starts driving until everyone arrives at the meeting point - and you do this multiple times during the trip for rest stops.
+
+Here's a practical example that demonstrates how CyclicBarrier works:
+
+```java
+import java.util.concurrent.CyclicBarrier;
+import java.util.concurrent.BrokenBarrierException;
+
+public class CyclicBarrierExample {
+    public static void main(String[] args) {
+        // Create a CyclicBarrier for 3 threads, with a runnable that executes when all threads arrive
+        CyclicBarrier barrier = new CyclicBarrier(3, () -> {
+            System.out.println("\nAll threads reached the barrier - starting next phase!");
+        });
+        
+        // Create and start three worker threads
+        Thread worker1 = new Thread(new Worker("Worker 1", barrier));
+        Thread worker2 = new Thread(new Worker("Worker 2", barrier));
+        Thread worker3 = new Thread(new Worker("Worker 3", barrier));
+        
+        worker1.start();
+        worker2.start();
+        worker3.start();
+    }
+}
+
+class Worker implements Runnable {
+    private final String name;
+    private final CyclicBarrier barrier;
+    
+    public Worker(String name, CyclicBarrier barrier) {
+        this.name = name;
+        this.barrier = barrier;
+    }
+    
+    @Override
+    public void run() {
+        try {
+            for (int phase = 1; phase <= 3; phase++) {
+                // Simulate work in each phase
+                System.out.println(name + " working on phase " + phase);
+                Thread.sleep((long) (Math.random() * 3000));
+                
+                System.out.println(name + " ready for next phase");
+                // Wait for others at the barrier
+                barrier.await();
+            }
+        } catch (InterruptedException | BrokenBarrierException e) {
+            Thread.currentThread().interrupt();
+        }
+    }
+}
+```
+
+Let's understand what makes CyclicBarrier special:
+
+1. Reusability: Unlike CountDownLatch, CyclicBarrier can be reused after all threads reach the barrier. In our example, threads go through multiple phases, waiting for each other at the end of each phase. This is like friends regrouping at each rest stop during the road trip.
+
+2. Automatic Reset: When all threads reach the barrier (by calling await()), the barrier automatically resets itself for the next cycle. This is why it's called "Cyclic".
+
+3. Barrier Action: CyclicBarrier can execute a task when the last thread arrives. In our example, it prints a message when all threads reach the barrier. Think of this like announcing "Everyone's here, let's move on!" at each rest stop.
+
+The output might look something like this:
+```
+Worker 1 working on phase 1
+Worker 2 working on phase 1
+Worker 3 working on phase 1
+Worker 2 ready for next phase
+Worker 1 ready for next phase
+Worker 3 ready for next phase
+
+All threads reached the barrier - starting next phase!
+
+Worker 1 working on phase 2
+Worker 2 working on phase 2
+Worker 3 working on phase 2
+...
+```
+
+Key Features of CyclicBarrier:
+- The barrier count remains the same across cycles
+- If any thread is interrupted while waiting, all other waiting threads will throw BrokenBarrierException
+- You can query the barrier state using methods like getNumberWaiting() and isBroken()
+- You can reset the barrier using reset() if needed
+
+Common Use Cases:
+- Parallel computations where each step depends on the results of the previous step
+- Initializing shared resources in phases
+- Testing concurrent systems where you need coordinated start/stop points
+- Games where all players must be ready before starting each round
