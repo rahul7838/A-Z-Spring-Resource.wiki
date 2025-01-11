@@ -893,3 +893,153 @@ Key Points to Remember:
 - Always provide timeout mechanisms for production code
 - Consider using custom executors for better resource management
 
+# Callable and Runnable 
+
+I'll explain multithreading in Java with a focus on ExecutorService, covering both scenarios where we need task results and "fire-and-forget" operations.
+
+Let's break this down into key concepts:
+
+1. ExecutorService Basics:
+```java
+// Creating ExecutorService instances
+ExecutorService singleThreadExecutor = Executors.newSingleThreadExecutor();
+ExecutorService fixedThreadPool = Executors.newFixedThreadPool(4);
+ExecutorService cachedThreadPool = Executors.newCachedThreadPool();
+```
+
+2. When You Need Results (Using Future):
+```java
+// Task that returns a result
+Callable<String> callableTask = () -> {
+    Thread.sleep(1000);
+    return "Task completed";
+};
+
+// Submit task and get Future
+Future<String> future = executorService.submit(callableTask);
+
+// Get result (blocks until completion)
+try {
+    String result = future.get();
+    // Get with timeout
+    String resultWithTimeout = future.get(2, TimeUnit.SECONDS);
+} catch (InterruptedException | ExecutionException | TimeoutException e) {
+    // Handle exceptions
+}
+```
+
+3. Fire-and-Forget Tasks (Using Runnable):
+```java
+// Task with no return value
+Runnable runnableTask = () -> {
+    try {
+        Thread.sleep(1000);
+        System.out.println("Background task executed");
+    } catch (InterruptedException e) {
+        Thread.currentThread().interrupt();
+    }
+};
+
+// Execute without tracking
+executorService.execute(runnableTask);
+```
+
+4. Multiple Tasks Management:
+```java
+// Submit multiple tasks
+List<Callable<String>> tasks = Arrays.asList(
+    () -> "Task 1",
+    () -> "Task 2",
+    () -> "Task 3"
+);
+
+// Execute all tasks
+List<Future<String>> futures = executorService.invokeAll(tasks);
+
+// Execute tasks and get first result
+String firstResult = executorService.invokeAny(tasks);
+```
+
+5. Proper Shutdown:
+```java
+// Initiate shutdown - no new tasks accepted
+executorService.shutdown();
+
+// Wait for completion with timeout
+boolean completed = executorService.awaitTermination(1, TimeUnit.MINUTES);
+
+// Force shutdown
+List<Runnable> unfinishedTasks = executorService.shutdownNow();
+```
+
+6. Practical Example Combining Both Approaches:
+```java
+public class TaskManager {
+    private final ExecutorService executorService;
+    
+    public TaskManager(int threadPoolSize) {
+        this.executorService = Executors.newFixedThreadPool(threadPoolSize);
+    }
+    
+    // Fire-and-forget task
+    public void processBackgroundTask(String data) {
+        executorService.execute(() -> {
+            try {
+                // Process data
+                saveToDatabase(data);
+                sendNotification("Data processed: " + data);
+            } catch (Exception e) {
+                logError("Background processing failed", e);
+            }
+        });
+    }
+    
+    // Task with result
+    public Future<ProcessingResult> processDataWithResult(String data) {
+        return executorService.submit(() -> {
+            // Process data
+            ProcessingResult result = processData(data);
+            // Additional processing
+            enrichResult(result);
+            return result;
+        });
+    }
+    
+    // Scheduled task with CompletableFuture
+    public CompletableFuture<ProcessingResult> processAsync(String data) {
+        return CompletableFuture.supplyAsync(() -> {
+            return processData(data);
+        }, executorService);
+    }
+}
+```
+
+Key Best Practices:
+
+1. Exception Handling:
+- Always handle exceptions in tasks to prevent silent failures
+- Use UncaughtExceptionHandler for unhandled exceptions
+- Consider using CompletableFuture for better exception handling
+
+2. Thread Pool Sizing:
+- Fixed thread pools: Use number of cores + 1 for CPU-intensive tasks
+- For I/O-bound tasks: Higher thread counts may be appropriate
+- Monitor and adjust based on performance metrics
+
+3. Task Granularity:
+- Keep tasks relatively small and focused
+- Avoid blocking operations in fire-and-forget tasks
+- Consider using CompletableFuture for complex task chains
+
+4. Resource Management:
+- Always properly shutdown ExecutorService
+- Use try-with-resources when appropriate
+- Monitor thread pool metrics in production
+
+Remember:
+- Use Future when you need results
+- Use execute() for fire-and-forget tasks
+- Consider CompletableFuture for complex async operations
+- Always implement proper shutdown mechanisms
+- Handle exceptions appropriately in both types of tasks
+
