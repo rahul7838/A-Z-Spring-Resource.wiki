@@ -714,3 +714,182 @@ This implementation demonstrates a common pattern in caching systems where:
 - Multiple readers can access data concurrently for better performance
 
 The random delays simulate real-world scenarios where reads and writes happen at unpredictable intervals, making this a realistic example of cache synchronization.
+
+## CompletableFuture 
+
+I'll explain CompletableFuture in detail with practical examples.
+
+CompletableFuture is an enhanced Future that supports composable asynchronous programming. Here's a comprehensive breakdown:
+
+1. Basic Creation:
+```java
+// Create CompletableFuture
+CompletableFuture<String> future = new CompletableFuture<>();
+
+// Static factory methods
+CompletableFuture<String> future1 = CompletableFuture.supplyAsync(() -> "Result");
+CompletableFuture<Void> future2 = CompletableFuture.runAsync(() -> System.out.println("Task"));
+```
+
+2. Transformation and Chaining:
+```java
+CompletableFuture<String> future = CompletableFuture.supplyAsync(() -> "Hello")
+    .thenApply(s -> s + " World")      // Transform result
+    .thenApplyAsync(s -> s.toUpperCase()); // Transform asynchronously
+
+// Chain with no return value
+future.thenAccept(result -> System.out.println(result));
+future.thenRun(() -> System.out.println("Completed"));
+```
+
+3. Error Handling:
+```java
+CompletableFuture<String> future = CompletableFuture.supplyAsync(() -> {
+    if (Math.random() < 0.5) throw new RuntimeException("Error!");
+    return "Success";
+})
+.exceptionally(throwable -> {
+    System.err.println("Error occurred: " + throwable.getMessage());
+    return "Default Value";
+})
+.handle((result, throwable) -> {
+    if (throwable != null) {
+        return "Handled Error: " + throwable.getMessage();
+    }
+    return "Success: " + result;
+});
+```
+
+4. Combining Multiple Futures:
+```java
+CompletableFuture<String> future1 = CompletableFuture.supplyAsync(() -> "Hello");
+CompletableFuture<String> future2 = CompletableFuture.supplyAsync(() -> "World");
+
+// Combine two futures
+CompletableFuture<String> combined = future1
+    .thenCombine(future2, (s1, s2) -> s1 + " " + s2);
+
+// Wait for both to complete
+CompletableFuture<Void> allOf = CompletableFuture.allOf(future1, future2);
+
+// Get first completed
+CompletableFuture<Object> anyOf = CompletableFuture.anyOf(future1, future2);
+```
+
+5. Advanced Composition:
+```java
+public class OrderService {
+    public CompletableFuture<Order> processOrder(String orderId) {
+        return CompletableFuture.supplyAsync(() -> findOrder(orderId))
+            .thenCompose(order -> 
+                CompletableFuture.supplyAsync(() -> enrichOrderDetails(order))
+            )
+            .thenApplyAsync(this::calculateTotalPrice)
+            .thenApplyAsync(this::applyDiscounts)
+            .exceptionally(throwable -> {
+                logError("Order processing failed", throwable);
+                return createEmptyOrder(orderId);
+            })
+            .thenApply(order -> {
+                markOrderProcessed(order);
+                return order;
+            });
+    }
+
+    // Parallel processing example
+    public CompletableFuture<OrderResult> processOrderParallel(String orderId) {
+        CompletableFuture<UserDetails> userDetailsFuture = 
+            CompletableFuture.supplyAsync(() -> fetchUserDetails(orderId));
+            
+        CompletableFuture<InventoryStatus> inventoryFuture = 
+            CompletableFuture.supplyAsync(() -> checkInventory(orderId));
+            
+        CompletableFuture<PaymentStatus> paymentFuture = 
+            CompletableFuture.supplyAsync(() -> processPayment(orderId));
+
+        return CompletableFuture.allOf(
+            userDetailsFuture, 
+            inventoryFuture, 
+            paymentFuture
+        ).thenApply(v -> createOrderResult(
+            userDetailsFuture.join(),
+            inventoryFuture.join(),
+            paymentFuture.join()
+        ));
+    }
+}
+```
+
+6. Timeout Handling:
+```java
+CompletableFuture<String> future = CompletableFuture.supplyAsync(() -> {
+    // Simulate long running task
+    Thread.sleep(2000);
+    return "Result";
+})
+.orTimeout(1, TimeUnit.SECONDS)
+.exceptionally(throwable -> {
+    if (throwable instanceof TimeoutException) {
+        return "Timeout occurred";
+    }
+    return "Other error: " + throwable.getMessage();
+});
+```
+
+7. Custom Executor:
+```java
+ExecutorService executor = Executors.newFixedThreadPool(10);
+
+CompletableFuture<String> future = CompletableFuture.supplyAsync(() -> {
+    // Task logic
+    return "Result";
+}, executor);
+```
+
+8. Real-world Example - Async REST API calls:
+```java
+public class UserService {
+    private final RestTemplate restTemplate;
+    private final ExecutorService executor;
+
+    public CompletableFuture<UserProfile> getUserProfile(String userId) {
+        return CompletableFuture.supplyAsync(() -> {
+            // Get basic user info
+            return restTemplate.getForObject("/users/" + userId, User.class);
+        }, executor)
+        .thenCompose(user -> {
+            // Get user preferences in parallel with orders
+            CompletableFuture<UserPreferences> preferencesFuture = 
+                CompletableFuture.supplyAsync(() -> 
+                    restTemplate.getForObject("/users/" + userId + "/preferences", 
+                    UserPreferences.class));
+                    
+            CompletableFuture<List<Order>> ordersFuture = 
+                CompletableFuture.supplyAsync(() -> 
+                    restTemplate.getForObject("/users/" + userId + "/orders", 
+                    new ParameterizedTypeReference<List<Order>>() {}));
+
+            // Combine results
+            return preferencesFuture.thenCombine(ordersFuture, 
+                (preferences, orders) -> new UserProfile(user, preferences, orders));
+        })
+        .orTimeout(5, TimeUnit.SECONDS)
+        .exceptionally(throwable -> {
+            log.error("Error fetching user profile", throwable);
+            return UserProfile.getDefaultProfile(userId);
+        });
+    }
+}
+```
+
+Key Points to Remember:
+- Use thenApply() when your transformation returns a value
+- Use thenAccept() when you don't need to return a value
+- Use thenCompose() for chaining futures (flatMap)
+- Use thenCombine() when you need results from two independent futures
+- Handle exceptions using exceptionally() or handle()
+- Use async variants (thenApplyAsync etc.) when you want to execute on a different thread
+- Be careful with join() or get() - they block the current thread
+- Always provide timeout mechanisms for production code
+- Consider using custom executors for better resource management
+
