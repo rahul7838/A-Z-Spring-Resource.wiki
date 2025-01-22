@@ -78,3 +78,44 @@ Each layer wraps its own header around the data, like putting a letter inside mu
 ```
 
 On the receiving end, each layer unwraps its corresponding header and processes the information, like opening each envelope in reverse order until the web server finally sees your original HTTP request.
+
+## IP address and Port
+
+I'll help you understand how these concepts work together to establish a connection to a server. Let me break this down step by step:
+
+1. IP Address is like a home address for computers:
+   - Just as your house has a unique address, every computer on a network has a unique IP address
+   - For your Mac server, you can find its IP address by going to System Preferences → Network or typing `ifconfig` in Terminal
+   - Example IP address: 192.168.1.100
+
+2. Ports are like different doors in that house:
+   - If IP address is the house address, ports are like different doors for different services
+   - Each service (like web server, file sharing, SSH) uses a specific port
+   - Common ports:
+     - Web servers typically use port 80 (HTTP) or 443 (HTTPS)
+     - SSH uses port 22
+     - MySQL uses port 3306
+
+3. TCP (Transmission Control Protocol):
+   - This is the protocol that ensures reliable communication between computers
+   - It's like having a phone conversation where both parties confirm they received each message
+   - TCP breaks data into small packets, ensures they arrive correctly, and puts them back in order
+
+4. Sockets:
+   - A socket is the combination of an IP address and a port
+   - It's like saying "I want to connect to door #22 at address 192.168.1.100"
+   - In programming terms, a socket is an endpoint for communication
+
+Here's a practical example of connecting to your Mac server:
+
+1. If you want to connect via SSH (Secure Shell):
+```bash
+ssh username@192.168.1.100
+# This automatically uses port 22
+```
+
+Or specify a different port:
+```bash
+ssh -p 2222 username@192.168.1.100
+```
+
