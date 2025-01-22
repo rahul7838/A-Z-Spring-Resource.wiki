@@ -42,3 +42,5 @@ Do you have distributed tracing implemented in your architecture? That would mak
 
 4. How would openfeign manage load balancing for micro-service to micro-service communication
 
+5. How would you implement interceptor & filter in spring boot.
+
