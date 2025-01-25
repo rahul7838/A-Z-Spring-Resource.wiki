@@ -1,6 +1,6 @@
 ## 
 
-1. How would you find which micro-service is breaking 
+### 1. How would you find which micro-service is breaking 
 
 scenario: Client -> api gateway -> micro-service - 10 micro-service (among 10 which one is breaking)
 
@@ -36,11 +36,14 @@ Do you have distributed tracing implemented in your architecture? That would mak
 
 
 
-2. How would you configure 1 database for write and replica database for read in spring boot
+### 2. How would you configure 1 database for write and replica database for read in spring boot
 
-3. How would you manage database connection?
+### 3. How would you manage database connection?
 
-4. How would openfeign manage load balancing for micro-service to micro-service communication
+### 4. How would openfeign manage load balancing for micro-service to micro-service communication
 
-5. How would you implement interceptor & filter in spring boot.
+### 5. How would you implement interceptor & filter in spring boot.
 
+### Why do not we use other API gateway like Azure or AWS gateway compared to Spring Cloud Gateway.
+
+### 
