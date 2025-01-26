@@ -44,8 +44,12 @@ Do you have distributed tracing implemented in your architecture? That would mak
 
 ### 5. How would you implement interceptor & filter in spring boot.
 
-### Why do not we use other API gateway like Azure or AWS gateway compared to Spring Cloud Gateway.
+### 6. Why do not we use other API gateway like Azure or AWS gateway compared to Spring Cloud Gateway.
 
-### Fan-out in Kafka
+### 7. Fan-out in Kafka
+
+### 8. What is observability
+
+### 9. 
 
 
