@@ -46,4 +46,6 @@ Do you have distributed tracing implemented in your architecture? That would mak
 
 ### Why do not we use other API gateway like Azure or AWS gateway compared to Spring Cloud Gateway.
 
-### 
+### Fan-out in Kafka
+
+
