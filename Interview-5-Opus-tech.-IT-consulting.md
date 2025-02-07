@@ -1,0 +1,45 @@
+1. Coding question.
+ Two SUM. Given target and array integer. Find the number of pair equal to target.
+
+Input:
+int[] numbers = {10, 15,20,25,-5,0,30, 5};
+int target = 10;
+Output: 2
+
+2. What are the transactions we need to define for Transaction management. 
+ 
+@Transactional and @EnableTransactionManagement
+
+3. Attributes of Transactional. What are different Isolation level. what are different propagation level.
+
+4. What are the ways to create create Thread Pool. 6 ways. Single, cached, fixed, scheduled, fork and 1 more
+
+5. How Thread pool work internally?
+
+6. Why wait, notify and notifyAll belong to object and not thread.
+
+7. What is the structure changes done in HashMap in Java 8.
+
+8. Overriding i.e. polymorphism. 
+
+`
+class Parent {
+
+public void getName() {
+
+}
+
+}
+
+class Child extends Parent {
+
+public void getName() throws Exception {
+
+}
+
+
+}
+
+
+`
+will it work or give compile time exception.
