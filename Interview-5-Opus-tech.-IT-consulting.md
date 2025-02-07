@@ -22,7 +22,7 @@ Output: 2
 
 8. Overriding i.e. polymorphism. 
 
-`
+```
 class Parent {
 
 public void getName() {
@@ -41,5 +41,6 @@ public void getName() throws Exception {
 }
 
 
-`
+```
+
 will it work or give compile time exception.
