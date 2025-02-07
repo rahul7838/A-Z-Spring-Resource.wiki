@@ -44,3 +44,6 @@ public void getName() throws Exception {
 ```
 
 will it work or give compile time exception.
+
+9. What are the ways to query database when using JPA. @NamedQuery, @Query, using method findId
+
