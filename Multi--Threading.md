@@ -197,3 +197,121 @@ Common Use Cases:
 - Initializing shared resources in phases
 - Testing concurrent systems where you need coordinated start/stop points
 - Games where all players must be ready before starting each round
+
+### How Thread pool work internally?
+
+```
+import java.util.LinkedList;
+import java.util.Queue;
+import java.util.concurrent.locks.Condition;
+import java.util.concurrent.locks.ReentrantLock;
+
+public class BlockingQueue<T> {
+
+    Queue<T> queue = new LinkedList<>();
+    ReentrantLock reentrantLock = new ReentrantLock();
+    Condition notFull = reentrantLock.newCondition();
+    Condition notEmpty = reentrantLock.newCondition();
+    Integer size;
+
+    public BlockingQueue(Integer size) {
+        this.size = size;
+    }
+
+    public T poll() throws InterruptedException {
+        try {
+            reentrantLock.lock();
+            while (queue.isEmpty()) {
+                notFull.await();
+            }
+            T t = queue.poll();
+            notEmpty.signal();
+            return t;
+        } finally {
+            reentrantLock.unlock();
+        }
+    }
+
+    public void push(T t) throws InterruptedException {
+        try {
+            reentrantLock.lock();
+            while (queue.size() == size) {
+                notEmpty.await();
+            }
+            queue.add(t);
+            notFull.signal();
+        } finally {
+            reentrantLock.unlock();
+        }
+    }
+}
+
+
+public class WorkerThread extends Thread {
+    BlockingQueue<Runnable> runnables;
+    boolean isShutDown;
+
+    public WorkerThread(BlockingQueue<Runnable> runnables, boolean isShutDown) {
+        this.runnables = runnables;
+        this.isShutDown = isShutDown;
+    }
+
+    @Override
+    public void run() {
+        super.run();
+        while (!isShutDown) {
+            try {
+                Runnable runnable = runnables.poll();
+                runnable.run();
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+                if (isShutDown) {
+                    break;
+                }
+            }
+        }
+    }
+
+    public void shutDown() {
+        if (isShutDown) {
+            this.interrupt();
+        }
+    }
+}
+
+
+import java.util.ArrayList;
+
+public class CustomThreadPool {
+
+    ArrayList<WorkerThread> threads = new ArrayList<>();
+    BlockingQueue<Runnable> runnables = new BlockingQueue<>(4);
+    boolean isShutDown = false;
+
+    public CustomThreadPool(Integer numberOfThreads) {
+
+        for (int i = 0; i < numberOfThreads; i++) {
+            WorkerThread t = new WorkerThread(runnables, isShutDown);
+            t.start();
+            threads.add(t);
+        }
+    }
+
+    public void submit(Runnable runnable) throws InterruptedException {
+        if (!isShutDown) {
+            runnables.push(runnable);
+        }
+    }
+
+    public boolean shutDown() {
+        this.isShutDown = true;
+        for (WorkerThread workerThread : threads) {
+            workerThread.shutDown();
+        }
+        return true;
+    }
+}
+
+
+```
+
