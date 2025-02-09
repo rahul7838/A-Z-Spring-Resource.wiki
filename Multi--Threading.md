@@ -200,7 +200,7 @@ Common Use Cases:
 
 ### How Thread pool work internally?
 
-```
+```Java
 import java.util.LinkedList;
 import java.util.Queue;
 import java.util.concurrent.locks.Condition;
