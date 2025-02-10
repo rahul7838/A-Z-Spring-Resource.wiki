@@ -70,7 +70,9 @@ interface i1
 interface i2
 -> default void test();
 
-class A implements i1,i2
+class A implements i1, i2
+
+--------------------------------------------
 
 try
 { int a=5/0;
@@ -81,4 +83,35 @@ catch(Arthi... e)
 return 2;
 }
 finally{ return 3;}
+```
+7. Problem statement
+
+```java
+//i/p={-17,51-1,21,41,8,9,10,1}
+        //o/p={-17,-1,1,10}
+        findNumberStartingWithOne(Arrays.asList(-17,51,-1,21,41,8,9,10,1));
+
+ public static void findNumberStartingWithOne(List<Integer> arr) {
+        boolean isNegative = false;
+        for(int i = 0; i < arr.size(); i++) {
+            Integer t = arr.get(i);
+            if(t < 0) {
+                isNegative = true;
+            } else {
+                isNegative = false;
+            }
+            String s = t.toString();
+            char first;
+            if(isNegative) {
+                first = s.charAt(1);
+            } else {
+                first = s.charAt(0);
+            }
+
+            if(first == '1') {
+                System.out.println(t);
+            }
+        }
+    }
+
 ```
