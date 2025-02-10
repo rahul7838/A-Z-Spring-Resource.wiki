@@ -55,6 +55,12 @@ will it work or give compile time exception.
 3. What are different cache eviction policy and explain them
 4. what are the tools we use to find the bottleneck in spring application.
 5. what are the ways to optimise database query. Database projection?
+6. What is identity hashmap
+7. what happen when hash collision happen in HashMap. How do we retrieve elements? It create linkedlist. 
+8. why String is immutable?
+9. why we have immutable objects?
+10. How java manages memory. Do you know about young generation, old generation?
+11. what is the algorithm used by GC
 6. Core JAVA
 
 ```java
