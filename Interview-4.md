@@ -15,4 +15,4 @@ But what about condition what we use with reentrant lock. How can we achieve in 
 
 No, you generally shouldn't use ReentrantLock with Kotlin coroutines. The issue is exactly as you understand - ReentrantLock requires unlock to happen in the same thread that called lock, but coroutines can resume on different threads.
 
-5. 
+5. TreeMap
