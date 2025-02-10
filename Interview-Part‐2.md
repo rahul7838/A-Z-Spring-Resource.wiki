@@ -112,4 +112,65 @@ house-8,9,20 will receive sun lights.
 24. Is it possible to update from post? If yes, them why do we have put. If we can do the things from post?
 25. How parallel stream work internally.
 
+## SQL interview Question
 
+I'll act as an interviewer and ask you SQL questions based on real-life scenarios. Let's begin!
+
+**Interviewer**: Hello! Thank you for joining us today. I'll be asking you some SQL questions based on practical scenarios. Are you ready to begin?
+
+Here's your first question:
+
+Scenario 1:
+Imagine you're working for an e-commerce company. We have two tables:
+- `orders` (order_id, customer_id, order_date, total_amount)
+- `customers` (customer_id, customer_name, email, join_date)
+
+Question: The marketing team wants to identify loyal customers who have made purchases of more than $1000 in total during the last 3 months. They need their names and email addresses to send them special promotional offers. Can you write a query for this?
+
+Please provide your solution, and then we can move on to the next scenario.
+
+SELECT 
+    c.customer_name,
+    c.email,
+    SUM(o.total_amount) as total_spent
+FROM orders o
+JOIN customers c 
+    ON o.customer_id = c.customer_id
+WHERE o.order_date >= DATE_SUB(CURRENT_DATE, INTERVAL 3 MONTH)
+GROUP BY 
+    c.customer_id,
+    c.customer_name,
+    c.email
+HAVING SUM(o.total_amount) > 1000
+ORDER BY total_spent DESC;
+
+-- 22nd 
+
+Let's move to the next scenario:
+
+You're working for a retail chain store. We have a `products` table and a `sales` table:
+- `products` (product_id, product_name, category, unit_price)
+- `sales` (sale_id, product_id, sale_date, quantity_sold, store_id)
+
+Question: The management wants to find the top 3 best-selling products (by total quantity sold) in each category for the year 2023. Can you write a query for this?
+
+SELECT *
+FROM (
+    SELECT 
+        p.category,
+        p.product_name,
+        SUM(s.quantity_sold) as total_quantity,
+        DENSE_RANK() OVER (PARTITION BY p.category ORDER BY SUM(s.quantity_sold) DESC) as rank
+    FROM sales s
+    JOIN products p 
+        ON s.product_id = p.product_id
+    WHERE s.sale_date >= '2023-01-01' 
+    AND s.sale_date < '2024-01-01'
+    GROUP BY 
+        p.category,
+        p.product_name
+) ranked
+WHERE rank <= 3
+ORDER BY 
+    category,
+    total_quantity DESC;
