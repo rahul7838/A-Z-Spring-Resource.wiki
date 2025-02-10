@@ -47,3 +47,38 @@ will it work or give compile time exception.
 
 9. What are the ways to query database when using JPA. @NamedQuery, @Query, using method findId
 
+
+## Synechron 
+
+1. How Autoconfiguration work internally in spring boot
+2. What is dependency injection and inversion of control
+3. What are different cache eviction policy and explain them
+4. what are the tools we use to find the bottleneck in spring application.
+5. what are the ways to optimise database query. Database projection?
+6. Core JAVA
+
+```java
+serialisable class contains this field. Will it work?
+static int x;
+final int y;
+static final int z;
+volatile int v;
+----------------------------------------
+interface i1
+-> default void test();
+
+interface i2
+-> default void test();
+
+class A implements i1,i2
+
+try
+{ int a=5/0;
+return 1;
+}
+catch(Arthi... e)
+{
+return 2;
+}
+finally{ return 3;}
+```
