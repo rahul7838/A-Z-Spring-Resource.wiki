@@ -314,4 +314,28 @@ public class CustomThreadPool {
 
 
 ```
+## Thread safe data structure 
 
+For arraylist, Queue, stack, TreeSet, TreeMap, Heap?
+
+Sure, here are some thread-safe alternatives for the collections you've mentioned in Java:
+
+1. **ArrayList**:
+   - You can use `CopyOnWriteArrayList` from the `java.util.concurrent` package for thread-safe operations.
+
+2. **Queue**:
+   - For a thread-safe queue, you can use `ConcurrentLinkedQueue` or `LinkedBlockingQueue`, both available in `java.util.concurrent`.
+
+3. **Stack**:
+   - You can use `ConcurrentLinkedDeque` from `java.util.concurrent` as a thread-safe alternative to `Stack`.
+
+4. **TreeSet**:
+   - There is no direct concurrent version of `TreeSet`, but you can use `ConcurrentSkipListSet` from `java.util.concurrent`.
+
+5. **TreeMap**:
+   - Similarly, `ConcurrentSkipListMap` from `java.util.concurrent` provides a thread-safe alternative to `TreeMap`.
+
+6. **Heap**:
+   - Java does not provide a direct concurrent version of heap, but you can use `PriorityBlockingQueue` from `java.util.concurrent` for thread-safe priority queue operations.
+
+These thread-safe collections are designed to handle concurrent modifications by multiple threads without requiring external synchronization, making them suitable for concurrent applications. If you need any more details on how to use these collections, feel free to ask!
