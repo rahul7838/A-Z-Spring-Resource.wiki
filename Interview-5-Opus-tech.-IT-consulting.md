@@ -122,3 +122,5 @@ finally{ return 3;}
 
 ```
 
+How is @Component different from @Bean. Can we put @Component in place of @Service. what @Configuration required. Lifecylce of Bean
+
