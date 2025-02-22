@@ -121,6 +121,13 @@ finally{ return 3;}
     }
 
 ```
+Next attempt
+L1
+1. How is @Component different from @Bean. Can we put @Component in place of @Service. what @Configuration required. Lifecylce of Bean
 
-How is @Component different from @Bean. Can we put @Component in place of @Service. what @Configuration required. Lifecylce of Bean
+L2
+Given millions of record of employee.Employee having field id, name. Find all duplicates record 
+1. Using Java code.
+2. Write SQL query.
+
 
