@@ -124,6 +124,7 @@ finally{ return 3;}
 Next attempt
 L1
 1. How is @Component different from @Bean. Can we put @Component in place of @Service. what @Configuration required. Lifecylce of Bean
+2. Given list of emp
 
 L2
 Given millions of record of employee.Employee having field id, name. Find all duplicates record 
