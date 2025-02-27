@@ -160,6 +160,9 @@ how would partition map to consumer.
 
 Java 8: ConcurrentHashMap can be used for concurrent modification exception.
 2. How to make class immutable.
+3. what are the algorithms used by GC.
+4. what are memory changes done in Java 8.
+
 
 Micro-service: How Load balancer works, Saga pattern(sending compensating transaction.)
 
@@ -170,6 +173,15 @@ Create an Rate-limiting API. At most a single user can get 5 token in 1sec.
 boolean assignToken(String userId) 
  
 
+## Topic need to prepare
+1. Spring boot (Mostly Spring IOC and Autoconfiguration and conditioanlBean, )
+2. SQL queries 
+3. Data structure and Algorithms(Rate limit api, blocking queue, TTL)
+4. Core Java (Java 8 update), 
+5. Docker and Docker compose
+6. Kafka (Message queue)
+7. Micro-service
+8. Threading in java
 
 
 
