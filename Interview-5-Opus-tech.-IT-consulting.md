@@ -131,4 +131,45 @@ Given millions of record of employee.Employee having field id, name. Find all du
 1. Using Java code.
 2. Write SQL query.
 
+## BarRaiser (Geek Trust) (Tesco)
+
+ Spring related question
+1. Different Scope in Spring (Singleton, prototype, Session and more)
+2. ConditionalBean. 
+   lets we have in application.yaml
+mongoTemplate
+elasticTemplate
+we want create Bean when in properties file
+mongo.enable = true
+elastic.enable=true
+how can we do that
+
+3. What is AutoConfiguration in Spring 
+4. Bean lifecycle, 
+
+Docker- Docker file component: Base Image, env variables, jar file path, 
+how would u manage secret in docker: we can create env variable and keep secret in server. and read from docker file.
+How would u manage communication in docker: Using docker componse. else we need to create networking manually.
+
+Kafka: What is partitionKey, 
+2. Given 5 partition in a topic
+6 consumer in a consumer group
+how would partition map to consumer.
+3. If a consumer fails in consumer group. What will happen to that task. 
+4. 
+
+Java 8: ConcurrentHashMap can be used for concurrent modification exception.
+2. How to make class immutable.
+
+Micro-service: How Load balancer works, Saga pattern(sending compensating transaction.)
+
+
+
+Create an Rate-limiting API. At most a single user can get 5 token in 1sec. 
+
+boolean assignToken(String userId) 
+ 
+
+
+
 
