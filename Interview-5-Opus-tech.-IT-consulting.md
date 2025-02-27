@@ -189,6 +189,8 @@ boolean assignToken(String userId)
 6. Kafka (Message queue)
 7. Micro-service
 8. Threading in java
+9. Databases(SQL, NoSQL)
+10. Trade off between technologies and which one to use and when.
 
 
 
