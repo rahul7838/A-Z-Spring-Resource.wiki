@@ -166,7 +166,7 @@ Java 8: ConcurrentHashMap can be used for concurrent modification exception.
 
 Micro-service: How Load balancer works, Saga pattern(sending compensating transaction.)
 
-
+SOLID : Difference between Dependency injection and dependency inversion.
 
 Create an Rate-limiting API. At most a single user can get 5 token in 1sec. 
 
