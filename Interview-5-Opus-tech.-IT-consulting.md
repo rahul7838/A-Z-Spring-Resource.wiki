@@ -171,6 +171,13 @@ Micro-service: How Load balancer works, Saga pattern(sending compensating transa
 Create an Rate-limiting API. At most a single user can get 5 token in 1sec. 
 
 boolean assignToken(String userId) 
+
+## Apexon
+
+1. AWS: what are the ways to deploy user application in cloud AWS
+2 what would be the endpoint that we have after deployed to the cloud.
+3. what are different service of AWS
+4. 
  
 
 ## Topic need to prepare
