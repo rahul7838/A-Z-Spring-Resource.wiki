@@ -203,7 +203,8 @@ Java
 7. Thread vs Process
 8. Concurrency vs Parallelism
 9. Dependency injection.
-10. 
+10. Different caching strategy. Why do we need caching. 
+11.
  
 
 ## Topic need to prepare
