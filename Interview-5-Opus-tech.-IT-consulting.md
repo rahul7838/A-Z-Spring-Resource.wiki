@@ -182,6 +182,28 @@ boolean assignToken(String userId)
 2 what would be the endpoint that we have after deployed to the cloud.
 3. what are different service of AWS
 4. 
+
+
+## Citi
+Spring boot
+1. Can we have different application context
+2. What is the lifecycle of spring container 
+3. When should property for database is initialised. what if I want to fetch property from  other service and database.  
+4. we have different env properties when does it initialise. what if we want to fetch it from 3rd party service.
+5. How to store secrets in spring boot. we dont want to expose to developer.
+6. 
+
+Java
+1. How can we define number of fork join pool.
+2. How ForkJoinPool works in java. when it created and other things related to forkJoinpool.
+3. Parallel stream. Spliterator.
+4. Weak-Reference in java.
+5. PLSQL? db component ?
+6. What is Docker? 
+7. Thread vs Process
+8. Concurrency vs Parallelism
+9. Dependency injection.
+10. 
  
 
 ## Topic need to prepare
