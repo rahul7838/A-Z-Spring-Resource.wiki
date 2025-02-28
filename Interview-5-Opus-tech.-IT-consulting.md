@@ -165,6 +165,7 @@ Java 8: ConcurrentHashMap can be used for concurrent modification exception.
 4. what are memory changes done in Java 8.
 5. final, finally, finalize
 6. multiple threads share the same heap memory or have different heap memory.
+7. Define Custom checked and unchecked exception. what class would u extend. 
 
 
 Micro-service: How Load balancer works, Saga pattern(sending compensating transaction.)
