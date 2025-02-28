@@ -46,6 +46,7 @@ public void getName() throws Exception {
 will it work or give compile time exception.
 
 9. What are the ways to query database when using JPA. @NamedQuery, @Query, using method findId
+10. how to prevent a singleton class from being duplicated when it goes through serialization and deserialization.
 
 
 ## Synechron 
@@ -162,6 +163,8 @@ Java 8: ConcurrentHashMap can be used for concurrent modification exception.
 2. How to make class immutable.
 3. what are the algorithms used by GC.
 4. what are memory changes done in Java 8.
+5. final, finally, finalize
+6. multiple threads share the same heap memory or have different heap memory.
 
 
 Micro-service: How Load balancer works, Saga pattern(sending compensating transaction.)
