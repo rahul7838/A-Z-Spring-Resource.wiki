@@ -199,7 +199,7 @@ Java
 3. Parallel stream. Spliterator.
 4. Weak-Reference in java.
 5. PLSQL? db component ?
-
+6. Create list of unique person. Given a list of person. Consider it as new development. 
 7. Thread vs Process
 8. Concurrency vs Parallelism
 9. Dependency injection.
