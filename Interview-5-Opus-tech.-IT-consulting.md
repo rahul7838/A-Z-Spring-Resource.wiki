@@ -193,6 +193,7 @@ Spring boot
 5. How to store secrets in spring boot. we dont want to expose to developer.
 6. Why database give duplicate entry despite database does not haiving it.
 7. Do u understand functional and procedural in SQL. What are Triggers?
+8. Can we have multiple application context.
 
 Java
 1. How can we define number of fork join pool.
