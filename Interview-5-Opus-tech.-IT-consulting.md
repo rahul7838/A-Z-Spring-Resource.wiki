@@ -191,7 +191,8 @@ Spring boot
 3. When should property for database is initialised. what if I want to fetch property from  other service and database.  
 4. we have different env properties when does it initialise. what if we want to fetch it from 3rd party service.
 5. How to store secrets in spring boot. we dont want to expose to developer.
-6. 
+6. Why database give duplicate entry despite database does not haiving it.
+7. Do u understand functional and procedural in SQL. What are Triggers?
 
 Java
 1. How can we define number of fork join pool.
