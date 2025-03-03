@@ -194,6 +194,13 @@ Spring boot
 6. Why database give duplicate entry despite database does not haiving it.
 7. Do u understand functional and procedural in SQL. What are Triggers?
 8. Can we have multiple application context.
+--------------------------
+1. How to configure dynamic properties in spring boot?
+2. How to setup externalisation of property configuration in spring boot? using 3rd server to configure the property
+3. How to manage the secrets in spring boot ? 3rd party api token, database username and password
+4. Startup lifecycle of Spring application?
+5. 
+
 
 Java
 1. How can we define number of fork join pool.
