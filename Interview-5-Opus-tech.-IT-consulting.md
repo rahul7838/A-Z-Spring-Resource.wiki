@@ -219,6 +219,23 @@ MicroService
 12. What is Docker? 
 13. 
  
+## EPAM
+
+1. cascade and fetch in hibernate 
+2. Compare which one to use Kafka VS RabbitMQ vs Conventional Messaging system.
+3. How will you migrate from SQL to NoSQL
+4. How did you achieve 300ms response time in your system.
+5. Producer and consumer configuration u need to do for kakfa
+6. Write a code to create endpoints in Rest using controller 
+7. Write test cases for the same.
+8. How will you create swagger documentation for the api endpoint. How testing team or business can see that contract. all response code and stuff.
+9. What CAP theorem
+10.ACID, SOLID principles.
+11.If we dont want to use API gateway micro-service. How could I create other design.
+12.Filter and Interceptor.
+13.Transaction propagation and  isolation level
+14. Saga pattern. How it works. (He was not convinced with my answer).
+
 
 ## Topic need to prepare
 1. Spring boot (Mostly Spring IOC and Autoconfiguration and conditioanlBean, )
