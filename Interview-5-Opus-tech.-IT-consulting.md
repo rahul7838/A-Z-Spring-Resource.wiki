@@ -236,6 +236,7 @@ MicroService
 13.Transaction propagation and  isolation level
 14. Saga pattern. How it works. (He was not convinced with my answer).
 15. what you use for data tracing. I said cloud watch. what else?
+16. map reduce in Mongo DB.
 
 ## Topic need to prepare
 1. Spring boot (Mostly Spring IOC and Autoconfiguration and conditioanlBean, )
