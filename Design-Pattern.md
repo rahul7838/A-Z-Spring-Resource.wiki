@@ -9,6 +9,8 @@ Patterns are reusable solutions to common design problems, resulting in a smooth
 - Adapter: Universal Plug - Connects things with different interfaces.
 - Bridge: Function Connector - Links how an object works to what it does.
 - Composite: Tree Builder - Forms tree-like structures of simple and complex parts.
+
+
 - Decorator: Customizer - Adds features to objects without changing their core.
 - Facade: One-Stop-Shop - Represents a whole system with a single, simplified interface.
 - Flyweight: Space Saver - Shares small, reusable items efficiently.
@@ -20,3 +22,5 @@ Patterns are reusable solutions to common design problems, resulting in a smooth
 - Memento: Time Capsule - Captures and restores an object's state.
 - Observer: News Broadcaster - Notifies classes about changes in other objects.
 - Visitor: Skillful Guest - Adds new operations to a class without altering it.
+
+![Uploading Screenshot 2025-03-16 at 2.02.41 PM.png…]()
