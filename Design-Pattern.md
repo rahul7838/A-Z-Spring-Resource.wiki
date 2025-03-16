@@ -22,5 +22,5 @@ Patterns are reusable solutions to common design problems, resulting in a smooth
 - Memento: Time Capsule - Captures and restores an object's state.
 - Observer: News Broadcaster - Notifies classes about changes in other objects.
 - Visitor: Skillful Guest - Adds new operations to a class without altering it.
+<img width="639" alt="Screenshot 2025-03-16 at 2 03 35 PM" src="https://github.com/user-attachments/assets/a177967a-3139-437a-bfd5-5357a3f64c84" />
 
-![Uploading Screenshot 2025-03-16 at 2.02.41 PM.png…]()
