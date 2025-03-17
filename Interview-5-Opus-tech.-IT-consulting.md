@@ -238,17 +238,7 @@ MicroService
 15. what you use for data tracing. I said cloud watch. what else?
 16. map reduce in Mongo DB.
 
-## Topic need to prepare
-1. Spring boot (Mostly Spring IOC and Autoconfiguration and conditioanlBean, )
-2. SQL queries 
-3. Data structure and Algorithms(Rate limit api, blocking queue, TTL)
-4. Core Java (Java 8 update), 
-5. Docker and Docker compose
-6. Kafka (Message queue)
-7. Micro-service
-8. Threading in java
-9. Databases(SQL, NoSQL)
-10. Trade off between technologies and which one to use and when.
+
 
 
 
