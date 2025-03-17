@@ -201,6 +201,13 @@ Spring boot
 4. Startup lifecycle of Spring application?
 5. 
 
+Direct Citi bank interview 
+1. Kafka heavy. Prepare indepth for kafka.
+2. Get data from warehousing. Get millions of messages from kafka process and send it for consumption to other service.(bascially kafka consumer)
+3. What is the throughput latency of kafka messages.
+
+
+
 
 Java
 1. How can we define number of fork join pool.
