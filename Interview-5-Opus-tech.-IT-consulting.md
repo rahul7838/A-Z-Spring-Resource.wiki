@@ -206,6 +206,17 @@ Direct Citi bank interview
 2. Get data from warehousing. Get millions of messages from kafka process and send it for consumption to other service.(bascially kafka consumer)
 3. What is the throughput latency of kafka messages.
 
+Direct citibank different team
+1. Kafka - what is consumer group
+2. Kafka use cases
+3. why we override equals and hashcode?
+4. what is hash collision.
+5. what if we insert element in the middle of the array. what about Array.copy(), System.arrayCopy.
+6. what is load balancer?
+7. how we distribute load?
+8. Should we create multiple thread using executor or we should scale it horizontally.
+9. How we find the most optimal number of thread for thread executor.
+10. What is the max size of load that we can send to kafka.
 
 
 
