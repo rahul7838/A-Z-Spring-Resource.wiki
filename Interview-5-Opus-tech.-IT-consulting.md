@@ -199,7 +199,7 @@ Spring boot
 2. How to setup externalisation of property configuration in spring boot? using 3rd server to configure the property
 3. How to manage the secrets in spring boot ? 3rd party api token, database username and password
 4. Startup lifecycle of Spring application?
-5. 
+5. Spring bean lifecycle.
 
 Direct Citi bank interview 
 1. Kafka heavy. Prepare indepth for kafka.
