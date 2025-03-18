@@ -217,7 +217,7 @@ Direct citibank different team
 8. Should we create multiple thread using executor or we should scale it horizontally.
 9. How we find the most optimal number of thread for thread executor.
 10. What is the max size of load that we can send to kafka.
-
+11. Share one production incident you have handled in ur past project.
 
 
 Java
