@@ -256,6 +256,9 @@ MicroService
 15. what you use for data tracing. I said cloud watch. what else?
 16. map reduce in Mongo DB.
 
+## XBorg
+1. How would you implement a system that tracks request flows end to end in an event driven system and why is it important to do this?
+2. How would you ensure read after write consistency in a database system with eventually consistent read replication enabled, without diminishing the benefits of read performance provided by the replicas?
 
 
 
