@@ -266,5 +266,6 @@ MicroService
 2. What is concurrentModification Exception
 3. How concurrent Data structure work internally
 4. Stream related questions.
+5. which injection is better setter vs constructor.
 
 
