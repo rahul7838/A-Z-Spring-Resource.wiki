@@ -260,6 +260,11 @@ MicroService
 1. How would you implement a system that tracks request flows end to end in an event driven system and why is it important to do this?
 2. How would you ensure read after write consistency in a database system with eventually consistent read replication enabled, without diminishing the benefits of read performance provided by the replicas?
 
+## VIMO
 
+1. Difference between ClassNotFound Exception vs CLass Def not found exception
+2. What is concurrentModification Exception
+3. How concurrent Data structure work internally
+4. Stream related questions.
 
 
