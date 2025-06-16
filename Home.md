@@ -31,4 +31,8 @@ best system design resource: [https://github.com/javabuddy/best-system-design-re
 5. New Relic
 6. Grafana
 7. Prometheus
+8. Zipkin
+
+#How to track log in distributed system. Find crashes stack trace in distributed backend system.
+#
 
