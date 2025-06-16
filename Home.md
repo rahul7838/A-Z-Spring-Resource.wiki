@@ -18,3 +18,17 @@ best system design resource: [https://github.com/javabuddy/best-system-design-re
 8. Threading in java
 9. Databases(SQL, NoSQL)
 10. Trade off between technologies and which one to use and when.
+
+# Load Testing APIs
+1. Grafana k6
+2. Apache Jmeter
+
+# Monitoring and analytics platform
+1. DataDog
+2. Splunk
+3. Cloud Watch
+4. AppDynamics
+5. New Relic
+6. Grafana
+7. Prometheus
+
