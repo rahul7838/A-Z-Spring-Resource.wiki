@@ -34,5 +34,12 @@ best system design resource: [https://github.com/javabuddy/best-system-design-re
 8. Zipkin
 
 #How to track log in distributed system. Find crashes stack trace in distributed backend system.
-#
+
+# Data warehousing solution
+1. snowflake 
+2. Google BigQuery
+3. DataBrick
+4. Amazon Redshift
+
+
 
