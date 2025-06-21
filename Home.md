@@ -41,5 +41,13 @@ best system design resource: [https://github.com/javabuddy/best-system-design-re
 3. DataBrick
 4. Amazon Redshift
 
+# Message Broker
+1. Kafka
+2. RabbitMQ
+3. Amazon SQS
+
+# TaskQueue
+1. Celery
+2. 
 
 
