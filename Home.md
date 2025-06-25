@@ -50,4 +50,12 @@ best system design resource: [https://github.com/javabuddy/best-system-design-re
 1. Celery
 2. 
 
+# Profiler 
+1. Jprofiler
+2. YourKit
+3. VisualVM
+4. JFR (Java Flight Recorder) provides low-overhead performance monitoring. 
+5. JMH (Java Microbenchmark Harness) is essential for benchmarking stream operations against traditional loops to measure actual performance differences.
+
+
 
