@@ -57,5 +57,7 @@ best system design resource: [https://github.com/javabuddy/best-system-design-re
 4. JFR (Java Flight Recorder) provides low-overhead performance monitoring. 
 5. JMH (Java Microbenchmark Harness) is essential for benchmarking stream operations against traditional loops to measure actual performance differences.
 
+# Docker and Kubernetes
+Helm is a package manager for Kubernetes that simplifies the deployment and management of containerized applications. It acts as a "package manager for Kubernetes" by providing a templating system and release management capabilities. Helm packages are called "charts" - collections of files that describe a related set of Kubernetes resources.
 
 
