@@ -19,6 +19,7 @@ best system design resource: [https://github.com/javabuddy/best-system-design-re
 9. Databases(SQL, NoSQL)
 10. Trade off between technologies and which one to use and when.
 11. what does Servlet do. what does server do?
+12. Questions based on hibernate 
 
 # Load Testing APIs
 1. Grafana k6
