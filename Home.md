@@ -60,4 +60,6 @@ best system design resource: [https://github.com/javabuddy/best-system-design-re
 # Docker and Kubernetes
 Helm is a package manager for Kubernetes that simplifies the deployment and management of containerized applications. It acts as a "package manager for Kubernetes" by providing a templating system and release management capabilities. Helm packages are called "charts" - collections of files that describe a related set of Kubernetes resources.
 
+# Websocket architecture
+
 
