@@ -35,3 +35,85 @@ Section 3
 
 1. Given a code snippet walk what are the things u need to improve to make it follow -> OOPs and SOLID principle.
 I was not able to fix Open close and Liskosiv substitute principle.
+
+// GOOD EXAMPLE - Follows Open-Closed Principle
+public abstract class Shape {
+    public abstract double calculateArea();
+}
+
+public class Rectangle extends Shape {
+    private double width, height;
+    
+    public Rectangle(double width, double height) {
+        this.width = width;
+        this.height = height;
+    }
+    
+    @Override
+    public double calculateArea() {
+        return width * height;
+    }
+    
+    public double getWidth() { return width; }
+    public double getHeight() { return height; }
+}
+
+public class Circle extends Shape {
+    private double radius;
+    
+    public Circle(double radius) {
+        this.radius = radius;
+    }
+    
+    @Override
+    public double calculateArea() {
+        return Math.PI * radius * radius;
+    }
+    
+    public double getRadius() { return radius; }
+}
+
+public class Triangle extends Shape {
+    private double base, height;
+    
+    public Triangle(double base, double height) {
+        this.base = base;
+        this.height = height;
+    }
+    
+    @Override
+    public double calculateArea() {
+        return 0.5 * base * height;
+    }
+    
+    public double getBase() { return base; }
+    public double getHeight() { return height; }
+}
+
+// Calculator is now simple and doesn't need modification
+public class ShapeCalculator {
+    public double calculateArea(Shape shape) {
+        return shape.calculateArea();
+    }
+    
+    public double calculateTotalArea(List<Shape> shapes) {
+        return shapes.stream()
+                    .mapToDouble(Shape::calculateArea)
+                    .sum();
+    }
+}
+
+// Adding new shapes is now easy - just extend Shape
+public class Pentagon extends Shape {
+    private double side, apothem;
+    
+    public Pentagon(double side, double apothem) {
+        this.side = side;
+        this.apothem = apothem;
+    }
+    
+    @Override
+    public double calculateArea() {
+        return 2.5 * side * apothem;
+    }
+}
