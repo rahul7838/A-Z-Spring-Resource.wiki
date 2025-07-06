@@ -36,6 +36,7 @@ Section 3
 1. Given a code snippet walk what are the things u need to improve to make it follow -> OOPs and SOLID principle.
 I was not able to fix Open close and Liskosiv substitute principle.
 
+`
 // GOOD EXAMPLE - Follows Open-Closed Principle
 public abstract class Shape {
     public abstract double calculateArea();
@@ -117,3 +118,5 @@ public class Pentagon extends Shape {
         return 2.5 * side * apothem;
     }
 }
+
+`
