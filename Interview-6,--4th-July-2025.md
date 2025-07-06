@@ -34,4 +34,4 @@ Section 2
 Section 3
 
 1. Given a code snippet walk what are the things u need to improve to make it follow -> OOPs and SOLID principle.
-
+I was not able to fix Open close and Liskosiv substitute principle.
