@@ -21,7 +21,7 @@ return 20
 3. Sort Hashmap based on the values
 
 
-#karat
+# karat (CITIBANK)
 1. How to implement sorting and pagination in spring boot??
 2. How to implement implicit navigation in spring boot 
 3. how to implement custom action after request is processed and before response is sent.
@@ -120,3 +120,11 @@ public class Pentagon extends Shape {
 }
 
 `
+
+# Master card
+1. Idempotency in RestAPI, how idempotency achieved in RestAPIs
+2. Which method of Rest has idempotency
+3. Sealed class and data class
+4. Structured concurrency in coroutine.
+5. **If you have to create greenfield application. How will you build**
+6. 
