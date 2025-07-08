@@ -20,6 +20,7 @@ return 20
 2. Internal working of linked Hashmap
 3. Sort Hashmap based on the values
 4. why do we have constructor in abstract. if we do not instantiate it.
+5. **Diamond problem** 
 
 
 # karat (CITIBANK)
