@@ -1,3 +1,14 @@
+# Zeko AI
+1. How you make your service incident ready?
+2. Given u r creating an API with (CRUD) functionality and it is communicating with another service. How will u maintain the quality of service?
+3. what is reactive programming and when should u use it ?
+4. Why u are good for backend development ?
+5. why u want to join this company?
+6. what is hashCollision and how to fix it ?
+7.what u do to keep urself upto date?
+8. How would you continuously improve the code quality?
+9. 
+
 # Privecera
 
 1. public static void main() {
