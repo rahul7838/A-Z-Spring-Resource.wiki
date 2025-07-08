@@ -127,4 +127,6 @@ public class Pentagon extends Shape {
 3. Sealed class and data class
 4. Structured concurrency in coroutine.
 5. **If you have to create greenfield application. How will you build**
-6. 
+6. **How will you release new web application to production given legacy application already running. release gradually
+u need load balancer. divert 5% of traffic to new service. to divert 5% traffic, u can calculate 5% of total traffic and divert it.
+
