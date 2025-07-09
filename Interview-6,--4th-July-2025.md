@@ -5,9 +5,10 @@
 4. Why u are good for backend development ?
 5. why u want to join this company?
 6. what is hashCollision and how to fix it ?
-7.what u do to keep urself upto date?
+7. what u do to keep urself upto date?
 8. How would you continuously improve the code quality?
-9. 
+9. How u will optimise database performance?
+10.
 
 # Privecera
 
