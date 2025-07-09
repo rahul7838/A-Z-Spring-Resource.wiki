@@ -21,6 +21,7 @@ best system design resource: [https://github.com/javabuddy/best-system-design-re
 11. what does Servlet do. what does server do?
 12. Questions based on hibernate 
 13. availability, fault tolerance, reliability, resilience  
+14. What are your KPIs and SLAs. Could please elaborate on this?
 
 # Load Testing APIs
 1. Grafana k6
