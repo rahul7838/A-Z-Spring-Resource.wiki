@@ -8,7 +8,7 @@
 7. what u do to keep urself upto date?
 8. How would you continuously improve the code quality?
 9. How u will optimise database performance?
-10.how EXPLAIN can be used in PostgreSQL?
+10.how EXPLAIN can be used in PostgreSQL, pg_stat_statements, enable slow query logging?
 
 # Privecera
 
