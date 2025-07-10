@@ -144,3 +144,16 @@ public class Pentagon extends Shape {
 6. **How will you release new web application to production given legacy application already running. release gradually
 u need load balancer. divert 5% of traffic to new service. to divert 5% traffic, u can calculate 5% of total traffic and divert it.
 
+Round 2
+1. How you authenticate interal microservice communication.
+2. Explain JWT
+3. Encypted request and response
+4. Things to consider while desiging micro-service
+3. SQL query with group by and having clause
+4. Simple Java stream question
+
+Round 3
+
+1. Migrating web application to other technology what are things needed to consider. 
+2. Migrating db to other db lets say mysql to postgresql
+3. Problem solving
