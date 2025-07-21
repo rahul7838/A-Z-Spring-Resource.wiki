@@ -1,3 +1,7 @@
+# LTTS
+1. How to configure multiple database to web app.
+
+
 # Zeko AI
 1. How you make your service incident ready?
 2. Given u r creating an API with (CRUD) functionality and it is communicating with another service. How will u maintain the quality of service?
