@@ -1,5 +1,6 @@
 # LTTS
 1. How to configure multiple database to web app.
+2. How would you configure other server to spring boot. like jetty instead of tomcat.
 
 
 # Zeko AI
