@@ -7,7 +7,8 @@
 3. 2 PROBLEM STATEMENT. one involving 2 pointer and one involving stack. not able to solve both. 
 4. Deep dive into project/CV. websocket protocol.
 
-# Design question by LTTS manager. Given College, college has library and libreary has book. how would u design class and define relationship
+# LTTS 
+Design question by LTTS manager. Given College, college has library and libreary has book. how would u design class and define relationship
 
 #Kotak SDE3
 pdf
