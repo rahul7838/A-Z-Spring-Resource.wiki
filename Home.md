@@ -23,6 +23,8 @@ best system design resource: [https://github.com/javabuddy/best-system-design-re
 13. availability, fault tolerance, reliability, resilience  
 14. What are your KPIs and SLAs. Could please elaborate on this?
 15 design pattern
+16 unit testing
+17. 
 
 # Load Testing APIs
 1. Grafana k6
