@@ -22,6 +22,7 @@ best system design resource: [https://github.com/javabuddy/best-system-design-re
 12. Questions based on hibernate 
 13. availability, fault tolerance, reliability, resilience  
 14. What are your KPIs and SLAs. Could please elaborate on this?
+15 design pattern
 
 # Load Testing APIs
 1. Grafana k6
