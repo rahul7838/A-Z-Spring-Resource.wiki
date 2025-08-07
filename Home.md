@@ -11,7 +11,7 @@ best system design resource: [https://github.com/javabuddy/best-system-design-re
 1. Spring boot (Mostly Spring IOC and Autoconfiguration and conditioanlBean, )
 2. SQL queries 
 3. Data structure and Algorithms(Rate limit api, blocking queue, TTL)
-4. Core Java (Java 8 update), 
+4. Core Java (Java 8 update), multi threading, heap memory, stack memory, type of GC, GC algorithms 
 5. Docker and Docker compose
 6. Kafka (Message queue)
 7. Micro-service
