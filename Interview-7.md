@@ -15,3 +15,12 @@ Design question by LTTS manager. Given College, college has library and libreary
 pdf
 [Battle Ship - SSE.pdf](https://github.com/user-attachments/files/21571776/Battle.Ship.-.SSE.pdf)
 solve the problem
+
+# citi f2f
+
+1. what algorithm is used in metaspace for expanding memory? how space grow in metaspace. GC and heap
+2. write generic function to find hash of given object
+3. Write a function to start processing after 30min using countdown latch
+4. Builder pattern
+5. mongo db
+6. create a function using lamda Java Lambda-based Merge for Two Sorted Lists
