@@ -1,5 +1,14 @@
 
 [Battle Ship - SSE.pdf](https://github.com/user-attachments/files/21571774/Battle.Ship.-.SSE.pdf)
+
+#Morgan Stanley
+1. Coding question. Easy to Medium level difficulty. asked 1. binary search question find 1st occurrence of 1 in sorted array 
+2nd given array 1 1 1 1 return boolean if user can jump to last. max jump at an index the index value. USE DP no recursion.
+2. Use 2 thread to print even and odd.
+3. System design: create entity class and define relationship for resource, access-read/write, user, usergrp.
+
+
+
 # Yubi
 
 1. Can we use post instead of get.
